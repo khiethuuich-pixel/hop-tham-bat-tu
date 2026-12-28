@@ -708,6 +708,49 @@
       border: 1px solid rgba(0,0,0,0.2);
     }
 
+    .case-meta {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12.2px;
+      line-height: 1.48;
+      margin: 6px 0 8px;
+    }
+    .case-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 10px 0 4px;
+    }
+    .case-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.3px;
+      line-height: 1.48;
+    }
+    .case-steps li { margin-bottom: 5px; }
+    .badge-score {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .badge-ok { background: var(--vi-bg); color: var(--vi-color); border: 1px solid color-mix(in srgb, var(--vi-color) 35%, transparent); }
+    .badge-part { background: var(--gold-soft); color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); }
+    .badge-miss { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+    .case-lesson {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--gold);
+      background: var(--gold-soft);
+      border-radius: 0 8px 8px 0;
+      font-size: 12.3px;
+      line-height: 1.46;
+    }
+
     .toast {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       background: var(--ink); color: var(--paper);
@@ -2015,42 +2058,137 @@
           <strong style="color:var(--accent);font-size:14px">Mẹo quy đổi tượng cổ → đồ hiện đại &amp; tìm đồ thất lạc</strong>
           <div class="step6-tips-grid mt-2">
             <div class="step6-tip-box">
-              <h4>1. Từ khóa hiện đại thường gặp</h4>
-              <div>• <strong>Hỏa / 金上見火 (lò rèn)</strong>: thiết bị điện tử, pin sạc, đèn LED, máy in nhiệt / tem nhãn in.<br>
+              <h4>1. Từ khóa hiện đại (đã kiểm chứng 3 quẻ thật)</h4>
+              <div>• <strong>Hỏa / 金上見火 (lò rèn)</strong>: điện tử, pin sạc, đèn LED, máy in nhiệt / tem nhãn in.<br>
               • <strong>Âm thanh (#62) + Tai (#57)</strong>: tai nghe, loa, phụ kiện âm thanh.<br>
-              • <strong>Văn thư / văn chương lặp nhiều lần</strong>: giấy tờ, hóa đơn, sổ tay, thẻ, bao bì có chữ.<br>
-              • <strong>Bất Bị / 火上見水</strong>: đồ cũ trầy xước dăm, dùng dở hoặc kết cấu ghép rời nhiều mảnh.</div>
+              • <strong>Văn thư / văn chương lặp ≥ 3 lần</strong>: giấy tờ, hóa đơn, thẻ, bao bì có chữ (hay màn hình tin nhắn).<br>
+              • <strong>Ánh sáng trong suốt (#61) + Khẩu thiệt (#61) + Tin tức (#07) + Hộp gương (#62) + Điện/Kim</strong>: <strong>điện thoại thông minh</strong>!<br>
+              • <strong>Bất Bị / 火上見水</strong>: đồ cũ trầy xước dăm, dùng dở hoặc kết cấu ghép rời nhiều mảnh.<br>
+              • <strong>Tránh vội đoán “đồ ăn”</strong> theo #38 nếu các thần khác cùng chỉ về chữ/ánh sáng/điện tử.</div>
             </div>
             <div class="step6-tip-box">
               <h4>2. Nếu câu hỏi là “tìm đồ bị thất lạc”</h4>
               <div>• <strong>Bỏ qua hướng rơi Không Vong</strong> (tránh mất công tìm nhầm hướng).<br>
               • Dò theo thứ tự <strong>Sơ truyền + Địa bàn Sơ → Trung → Mạt truyền</strong>:<br>
               <em>Tý Bắc · Sửu/Dần Đông Bắc · Mão Đông · Thìn/Tỵ Đông Nam · Ngọ Nam · Mùi/Thân Tây Nam · Dậu Tây · Tuất/Hợi Tây Bắc.</em><br>
-              • Kết hợp nơi gần đồ vật tương ứng (vd <em>Tý</em> gần nước, <em>Dần</em> tủ/hộp gỗ, <em>Lục Hợp/Thái Âm</em> bị đồ vải/hộp che khuất).</div>
+              • Kết hợp nơi gần đồ vật tương ứng (vd <em>Tý</em> gần nước, <em>Dần</em> tủ/hộp gỗ, <em>Lục Hợp/Thái Âm</em> bị đồ vải/hộp che khuất).<br>
+              • <strong>Bước 6 bắt buộc</strong>: tra thêm <strong>Tab 2 (Nguyệt Tướng gia Địa Chi)</strong> — vd <em>#07 Ngọ gia Thìn / Khôi Cương: “chủ có tin tức đưa tới”</em>.</div>
             </div>
           </div>
         </div>
 
         <div class="panel">
-          <strong style="color:var(--accent);font-size:14px">2 Ví dụ thực tế đã đối chiếu ảnh</strong>
-          <div class="mt-2">
-            <details class="step6-case">
-              <summary>Ví dụ 1: Ngày Bính Tý · giờ Ất Mùi · Cục 6 (Sơ truyền Tý · Lục Hợp) → Hộp tai nghe Galaxy Buds</summary>
-              <div class="small">
-                • <strong>Thần chính</strong>: Sơ truyền <code>Tý (Lục Hợp · Quan Quỷ)</code> trên <code>Tỵ</code>; Trung <code>Mùi (Thái Âm)</code>; Mạt <code>Dần (Thanh Long)</code>.<br>
-                • <strong>Số lượng &amp; độ mới</strong>: <code>Thiệp Hại</code> (2–4 món → đúng <strong>1 hộp + 2 tai = 3 phần</strong>); <code>火上見水 + Bất Bị + Tù</code> → <strong>đồ cũ, xước dăm</strong>; <code>土上見木</code> → vỏ nhựa cứng.<br>
-                • <strong>Màu sắc</strong>: <code>#72</code> <em>“ngoài sáng trong đen”</em> + <code>#62</code> <em>“xanh trắng”</em> + <code>#33 Tù = đen</code> → <strong>vỏ ngoài trắng, ruột &amp; tai nghe đen, có LED xanh lá nhỏ</strong>.<br>
-                • <strong>Từ khóa trúng</strong>: <code>#62</code> <em>“phát ra âm thanh”</em> + <code>#57 Khảm</code> <em>“nhạc cụ / tai”</em> + <code>#64</code> <em>“rương tủ có lỗ hổng”</em>.
+          <div class="meta-line mb-2">
+            <strong style="color:var(--accent);font-size:14.5px">3 Ví dụ thực tế đã luận đầy đủ &amp; chấm Đúng / Sai</strong>
+            <span class="small text-muted">Bấm từng ví dụ để mở toàn bộ trích dẫn Hán · Việt &amp; bảng đối chiếu</span>
+          </div>
+          <div>
+            <!-- CASE 1 -->
+            <details class="step6-case" open>
+              <summary>Ví dụ 1: Bính Tý · Ất Mùi · Cục 6 (Sơ Tý · Lục Hợp) → Hộp tai nghe Samsung Galaxy Buds</summary>
+              <div class="case-meta">
+                <strong>Khởi quẻ:</strong> 28/12/2026 · 14:23 &nbsp;|&nbsp; <strong>Tứ Trụ:</strong> Bính Ngọ · Canh Tý · <strong>Bính Tý</strong> (Cương) · Ất Mùi (Hoạt: Giáp Ngọ)<br>
+                <strong>Nguyệt Tướng:</strong> Sửu &nbsp;|&nbsp; <strong>Tuần Thủ:</strong> Giáp Tuất &nbsp;|&nbsp; <strong>Không Vong:</strong> Thân, Dậu<br>
+                <strong>Cách cục:</strong> Thiệp Hại, Tứ Tuyệt, Bất Bị, Loạn Thủ &nbsp;|&nbsp; <strong>Kinh Dịch:</strong> Sơn Địa Bác (Hào 1) · Xăm 313<br>
+                <strong>Tứ Khóa:</strong> K1 Bính→Tý (Hợp) · K2/K3 Tý→Mùi (Âm) · K4 Mùi→Dần (Long)<br>
+                <strong>Tam Truyền:</strong> Sơ <strong>Bính Tý</strong> (Lục Hợp · Quan) / <em>Tỵ</em> → Trung <strong>Quý Mùi</strong> (Thái Âm · Tử) / <em>Tý</em> → Mạt <strong>Mậu Dần</strong> (Thanh Long · Phụ) / <em>Mùi</em>
               </div>
+              <div class="case-sub">Quá trình luận 6 bước &amp; trích dẫn gốc</div>
+              <ul class="case-steps">
+                <li><strong>B1 (Thần chính &amp; khí):</strong> Cương nhật → Can thượng &amp; Sơ truyền trùng <strong>Tý (Thủy) · Lục Hợp</strong> trên địa bàn <strong>Tỵ (Hỏa)</strong>. Ngày Bính (Hạ) → Thủy khắc Hỏa = <strong>Quan Quỷ / Tù khí</strong>. ${refBtn(25,'#25')} ${refBtn(26,'#26')} ${refBtn(82,'#82')}</li>
+                <li><strong>B2 (Có vật / số lượng):</strong> Tam truyền không rơi Không Vong → <strong>có vật thật</strong>. Khóa <em>Thiệp Hại</em> → <strong>2–4 món</strong>; khóa <em>Bất Bị</em> → thiếu/cũ/kết cấu rời. ${refBtn(34,'#34')} ${refBtn(40,'#40')} ${refBtn(80,'#80')}</li>
+                <li><strong>B3 (Rỗng/đặc · sống/chết):</strong> <em>Tý</em> Tù + <em>Tỵ</em> Hỏa → <strong>vật chết, nửa rỗng nửa đặc</strong>; cục <em>Thân–Tý–Thìn</em> gắn với nước/ẩm. ${refBtn(35,'#35')} ${refBtn(80,'#80')}</li>
+                <li><strong>B4 (Hình · mới/cũ · ăn được):</strong> <em>Tý</em> (Tứ Trọng) → <strong>vuông, bằng phẳng</strong>; <em>Bất Bị</em> → phi thực phẩm; <em>火上見水</em> + Quẻ Bác (<em>cũ tàn đi</em>) → <strong>cũ, trầy xước</strong>. ${refBtn(37,'#37')} ${refBtn(38,'#38')} ${refBtn(58,'#58')}</li>
+                <li><strong>B5 (Chất liệu &amp; màu):</strong> Sơ <em>Tý/Tỵ</em> (<strong>火上見水</strong>: <span class="zh zh-only">其物破損故舊之象</span> — vỡ hỏng, đồ cũ); Mạt <em>Dần/Mùi</em> (<strong>土上見木</strong>: <span class="zh zh-only">其物堅牢之象</span> — bền chặt, cứng). Màu: #33 Tù = <strong>đen</strong>; #62 Tý = <strong>xanh trắng</strong> (<span class="zh zh-only">為青白貯水火物</span>); #72 Khảm = <strong>ngoài sáng trong đen</strong> (<span class="zh zh-only">外典內黑</span>). ${refBtn(33,'#33')} ${refBtn(62,'#62')} ${refBtn(72,'#72')}</li>
+                <li><strong>B6 (Từ khóa lặp &amp; gọi tên):</strong> #62 Lục Hợp: <em>“thuộc loài phát ra âm thanh”</em> (<span class="zh zh-only">音聲之類</span>); #57 Khảm: <em>“đau tai, nhạc cụ”</em> (<span class="zh zh-only">耳痛...音樂</span>); #64 Dần: <em>“rương tủ, vật có lỗ hổng”</em> (<span class="zh zh-only">箱櫃、孔竅</span>). ${refBtn(57,'#57')} ${refBtn(64,'#64')}</li>
+              </ul>
+              <div class="case-sub">Chấm điểm Dự đoán vs Ảnh thật (Hộp tai nghe Galaxy Buds)</div>
+              <div class="table-scroll">
+                <table class="data-tbl">
+                  <thead><tr><th>Tiêu chí</th><th>Dự đoán ban đầu</th><th>Thực tế (ảnh)</th><th>Đánh giá</th></tr></thead>
+                  <tbody>
+                    <tr><td>Có vật / Số lượng</td><td>Vật thật, 2–4 món / nhiều phần</td><td>3 phần rời (1 hộp sạc + 2 tai)</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Độ mới / vỏ</td><td>Đồ cũ, xước/sứt, vỏ cứng bền</td><td>Vỏ nhựa cứng bóng, nhiều vết xước</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Hình &amp; ruột</td><td>Vuông phẳng, nửa rỗng nửa đặc, có hốc</td><td>Hộp vuông bo góc, mở có 2 hốc tròn</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Màu sắc</td><td>Đen / xanh trắng, ngoài sáng trong đen</td><td>Ngoài trắng, trong &amp; tai nghe đen, LED xanh lá</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Ăn được không</td><td>Phi thực phẩm</td><td>Thiết bị điện tử</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Danh từ chính</td><td>Chốt chính là “bình đựng nước/lửa”; phụ mới nêu “nhạc cụ”</td><td>Hộp tai nghe không dây (có LED, gần ổ điện)</td><td><span class="badge-score badge-part">⚠️ Sát (~90%)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="case-lesson"><strong>Bài học:</strong> Đừng chỉ bám danh từ cổ <em>“đựng nước/lửa”</em> ở 1 dòng — ghép <strong>âm thanh (#62) + tai (#57) + 3 phần (Thiệp Hại) + Hỏa/điện tử + hộp có lỗ (#64)</strong> thì gọi trúng thẳng <strong>tai nghe kèm hộp</strong>.</div>
             </details>
+
+            <!-- CASE 2 -->
             <details class="step6-case">
-              <summary>Ví dụ 2: Ngày Bính Tý · giờ Bính Thân · Cục 4 (Sơ truyền Ngọ · Huyền Vũ) → Hóa đơn giấy in nhiệt cuộn tròn</summary>
-              <div class="small">
-                • <strong>Thần chính</strong>: Can thượng <code>Dần (Thanh Long)</code>; Sơ truyền <code>Ngọ (Huyền Vũ)</code> trên <code>Dậu (Không Vong)</code>; Trung <code>Mão (Thiên Không)</code>; Mạt <code>Tý (Lục Hợp)</code>.<br>
-                • <strong>Rỗng, hình dáng &amp; độ mới</strong>: <code>#68 Ngọ + #57 + #76 + đa hư + Dậu Không</code> → <strong>rỗng ruột</strong>; <code>Tứ Trọng + Vượng</code> → <strong>phẳng chữ nhật uốn cong tròn</strong>; <code>Đế Vượng</code> → <strong>mới tinh vừa dùng xong</strong>.<br>
-                • <strong>Từ khóa lặp 4 lần</strong>: <em>“văn thư / văn chương”</em> ở cả <code>#18, #57, #64, #68</code> + <code>#47</code> <em>“tiền bạc”</em> + <code>#64</code> <em>“có lỗ hổng”</em> (tờ bill có vết rách thủng!).<br>
-                • <strong>Bài học màu sắc</strong>: Đừng chỉ lấy <code>Ngọ = đỏ</code> — phải phối địa bàn <code>Dậu Kim (trắng)</code> + <code>#76 “trước trắng sau đỏ”</code> + <code>Huyền Vũ (mực đen)</code> + <code>金上見火</code> (máy in nhiệt) → <strong>giấy trắng chữ đen</strong>.
+              <summary>Ví dụ 2: Bính Tý · Bính Thân · Cục 4 (Sơ Ngọ · Huyền Vũ) → Tờ hóa đơn giấy in nhiệt cuộn tròn</summary>
+              <div class="case-meta">
+                <strong>Tứ Trụ:</strong> Bính Ngọ · Canh Tý · <strong>Bính Tý</strong> (Cương) · Bính Thân (Hoạt: Nhâm Thìn)<br>
+                <strong>Nguyệt Tướng:</strong> Sửu &nbsp;|&nbsp; <strong>Tuần Thủ:</strong> Giáp Tuất &nbsp;|&nbsp; <strong>Không Vong:</strong> Thân, Dậu<br>
+                <strong>Cách cục:</strong> Nguyên Thủ, Tam Giao, Nhị Phiền, Hiên Cái<br>
+                <strong>Tứ Khóa:</strong> K1 Bính→Dần (Long) · K2 Dần→Hợi (Tước) · K3 Tý→Dậu (Quý · <em>Không</em>) · K4 Dậu→Ngọ (Huyền)<br>
+                <strong>Tam Truyền:</strong> Sơ <strong>Nhâm Ngọ</strong> (Huyền Vũ · Huynh) / <em>Dậu (Không)</em> → Trung <strong>Kỷ Mão</strong> (Thiên Không · Phụ) / <em>Ngọ</em> → Mạt <strong>Bính Tý</strong> (Lục Hợp · Quan) / <em>Mão</em>
               </div>
+              <div class="case-sub">Quá trình luận 6 bước &amp; trích dẫn gốc</div>
+              <ul class="case-steps">
+                <li><strong>B1 (Thần chính &amp; khí):</strong> Cương nhật → Can thượng <strong>Dần (Thanh Long)</strong> trên Tỵ + Sơ truyền <strong>Ngọ (Huyền Vũ)</strong> trên <strong>Dậu (Kim · Không Vong)</strong>. Ngày Bính (Hạ) → Hỏa = <strong>Vượng khí</strong> (12 Trường Sinh tại Ngọ = <strong>Đế Vượng</strong>). ${refBtn(25,'#25')} ${refBtn(39,'#39')} ${refBtn(82,'#82')}</li>
+                <li><strong>B2 (Có vật / số lượng):</strong> Tam truyền không Không → <strong>có vật thật</strong> (chỉ địa bàn Dậu Không = rỗng/hở). Không gặp Thiệp Hại/Mão Tinh/Bát Chuyên → <strong>1 vật chính</strong>. ${refBtn(34,'#34')} ${refBtn(40,'#40')}</li>
+                <li><strong>B3 (Rỗng/đặc · sống/chết):</strong> <em>“Phát dụng Hỏa thần cư… tất đa hư”</em> (#35) + #68 Ngọ (<span class="zh zh-only">心虛</span>) + Dậu Không → <strong>rỗng ruột</strong>. Chi thượng <em>Dậu</em> Tử &amp; Không → <strong>vật chết</strong>. Cục <em>Dần–Ngọ–Tuất</em> → trên cạn. ${refBtn(35,'#35')} ${refBtn(68,'#68')}</li>
+                <li><strong>B4 (Hình · 2 mặt · mới/cũ · ăn được):</strong> Tứ Trọng (<em>Ngọ–Mão–Tý</em>) → phẳng chữ nhật; Vượng khí → tròn/mềm (uốn cuộn). Can+Chi cùng nhập truyền (#42) → <strong>2 mặt trong–ngoài rõ</strong>. <em>Đế Vượng</em> → <strong>mới tinh vừa dùng xong</strong>. Ngọ tỷ hòa Bính + Huyền Vũ hung → <strong>phi thực phẩm</strong>. ${refBtn(37,'#37')} ${refBtn(38,'#38')} ${refBtn(42,'#42')} ${refBtn(80,'#80')}</li>
+                <li><strong>B5 (Chất liệu &amp; màu):</strong> <em>Ngọ/Dậu</em> (<strong>金上見火</strong>: <span class="zh zh-only">爐冶之象</span> — lò/nhiệt tác động); <em>Mão/Ngọ</em> (<strong>火上見木</strong> — thực vật/giấy gặp nhiệt). Màu: #33 Ngọ Vượng = <strong>đỏ</strong>; nhưng #76 Ly (<span class="zh zh-only">先白後赤</span> — <strong>trước trắng</strong> sau đỏ) + địa bàn Dậu Kim = <strong>trắng</strong> + Huyền Vũ (Thủy) = <strong>mực đen</strong>. ${refBtn(33,'#33')} ${refBtn(58,'#58')} ${refBtn(76,'#76')}</li>
+                <li><strong>B6 (Từ khóa lặp 4 lần!):</strong> <strong>“văn thư / văn chương”</strong> lặp ở cả 4 chỗ: #18 Dần (<span class="zh zh-only">文書喜信</span>) · #57 Ngọ (<span class="zh zh-only">文章</span>) · #64 Long (<span class="zh zh-only">文章</span>) · #68 Huyền (<span class="zh zh-only">文章</span>); cộng #47 <em>tiền bạc</em> &amp; #64 Dần <em>“có lỗ hổng”</em> (<span class="zh zh-only">孔竅</span>). ${refBtn(18,'#18')} ${refBtn(47,'#47')} ${refBtn(57,'#57')} ${refBtn(64,'#64')}</li>
+              </ul>
+              <div class="case-sub">Chấm điểm Dự đoán vs Ảnh thật (Hóa đơn Kem Nutbella &amp; Hạt Phỉ, 48,000)</div>
+              <div class="table-scroll">
+                <table class="data-tbl">
+                  <thead><tr><th>Tiêu chí</th><th>Dự đoán ban đầu</th><th>Thực tế (ảnh)</th><th>Đánh giá</th></tr></thead>
+                  <tbody>
+                    <tr><td>Rỗng / có lỗ</td><td>Rỗng ruột, có lỗ/khe mở</td><td>Bill cuộn thành ống rỗng + lỗ rách thủng ở giữa</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Độ mới</td><td>Mới, sáng, vừa dùng xong</td><td>Hóa đơn mới in nét</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Hình &amp; 2 mặt</td><td>Phẳng/chữ nhật uốn tròn, 2 mặt</td><td>Tờ bill chữ nhật cuộn tròn, 1 mặt chữ 1 mặt trắng</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Số lượng / Ăn</td><td>1 vật chính, phi thực phẩm</td><td>1 tờ bill (ghi tên món kem ngọt/hạt)</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Màu sắc</td><td>Chốt chính là <strong>ĐỎ</strong> (chỉ nêu phụ trắng/đen)</td><td><strong>Giấy TRẮNG, chữ ĐEN</strong> (không có màu đỏ)</td><td><span class="badge-score badge-miss">❌ Lệch màu</span></td></tr>
+                    <tr><td>Danh từ chính</td><td>Nghiêng về bình/bật lửa/son đỏ; phụ nêu sổ/giấy</td><td>Tờ hóa đơn giấy in nhiệt</td><td><span class="badge-score badge-part">⚠️ Bỏ sót tần suất</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="case-lesson"><strong>Bài học:</strong> (1) Khi <em>“văn thư / văn chương”</em> lặp <strong>≥ 3–4 lần</strong>, ưu tiên đoán <strong>giấy / bill / thẻ</strong> trước. (2) Đừng máy móc lấy màu Ngọ = đỏ mà bỏ nhẹ <strong>Địa bàn Dậu Kim (trắng) + câu đầu #76 “trước trắng” + Huyền Vũ (mực đen)</strong>. (3) <em>金上見火</em> còn ứng vào <strong>in nhiệt</strong>.</div>
+            </details>
+
+            <!-- CASE 3 -->
+            <details class="step6-case">
+              <summary>Ví dụ 3: Bính Tý · Bính Thân · Cục 11 (Sơ Thìn · Thanh Long) → Điện thoại Redmi Note 14 (xanh vàng nhạt)</summary>
+              <div class="case-meta">
+                <strong>Khởi quẻ:</strong> 28/12/2026 · 16:26 &nbsp;|&nbsp; <strong>Tứ Trụ:</strong> Bính Ngọ · Canh Tý · <strong>Bính Tý</strong> (Cương) · Bính Thân (Hoạt: Kỷ Hợi)<br>
+                <strong>Nguyệt Tướng:</strong> Sửu &nbsp;|&nbsp; <strong>Tuần Thủ:</strong> Giáp Tuất &nbsp;|&nbsp; <strong>Không Vong:</strong> Thân, Dậu<br>
+                <strong>Cách cục:</strong> Trùng Thẩm, Gian Truyền, Lệ Đức, Đăng Tam Thiên &nbsp;|&nbsp; <strong>Kinh Dịch:</strong> Thiên Sơn Độn (Hào 6) · Xăm 042<br>
+                <strong>Tứ Khóa:</strong> K1 Bính→Mùi (Tước) · K2 Mùi→Dậu (Quý · <em>Không</em>) · K3 Tý→Dần (Hổ) · K4 Dần→Thìn (Long)<br>
+                <strong>Tam Truyền:</strong> Sơ <strong>Canh Thìn</strong> (Thanh Long · Tử) / <em>Dần</em> → Trung <strong>Nhâm Ngọ</strong> (Lục Hợp · Huynh) / <em>Thìn</em> → Mạt <strong>Thân</strong> (Đằng Xà · Tài · <em>Không</em>) / <em>Ngọ</em>
+              </div>
+              <div class="case-sub">Quá trình luận 6 bước &amp; trích dẫn gốc</div>
+              <ul class="case-steps">
+                <li><strong>B1 (Thần chính &amp; khí):</strong> Cương nhật → Can thượng <strong>Mùi (Chu Tước)</strong> trên Tỵ + Sơ truyền <strong>Thìn (Thanh Long · Tử Tôn)</strong> trên <strong>Dần (Mộc)</strong>. Ngày Bính (Hạ) → Thổ <strong>Tướng khí</strong> (12 Trường Sinh tại Thìn = <strong>Quan Đới</strong>: <span class="zh zh-only">多枯槁</span> — bề mặt khô/nhám/mờ). ${refBtn(25,'#25')} ${refBtn(39,'#39')} ${refBtn(82,'#82')}</li>
+                <li><strong>B2 (Có vật / số lượng):</strong> Sơ &amp; Trung không Không → <strong>có vật thật</strong>; chỉ Mạt Thân &amp; Dậu Không (phần trong ẩn/rỗng). Không Thiệp Hại/Bát Chuyên → <strong>1 vật chính lành lặn</strong>. ${refBtn(34,'#34')} ${refBtn(40,'#40')}</li>
+                <li><strong>B3 (Rỗng/đặc · sống/chết):</strong> Thìn/Dần → nửa rỗng nửa đặc, #57 Thân (<span class="zh zh-only">外硬心空</span> — ngoài cứng trong rỗng có lõi); Chi thượng <em>Dần (Bạch Hổ · Hưu)</em> → <strong>vật chết</strong>, trên cạn. ${refBtn(35,'#35')} ${refBtn(57,'#57')}</li>
+                <li><strong>B4 (Hình · mới/cũ · ăn được):</strong> #57 Thìn (<span class="zh zh-only">其形長...堅剛物...方圓</span>) → <strong>dài, cứng rắn, vuông/tròn</strong>. Tướng khí = còn dùng tốt; <em>Quan Đới</em> = <strong>mờ nhám</strong>. <em>#38</em>: Bính sinh Thìn + Thanh Long cát → lý thuyết có tín hiệu ăn được (nhưng thực tế bị nhóm tín hiệu điện tử/ánh sáng áp đảo!). ${refBtn(37,'#37')} ${refBtn(38,'#38')} ${refBtn(57,'#57')}</li>
+                <li><strong>B5 (Chất liệu &amp; màu):</strong> <em>Mùi/Tỵ</em> (<strong>火上郵土</strong>: gốm/kính), <em>Ngọ/Thìn</em> (<strong>土上見火</strong>: <span class="zh zh-only">光明之象</span> — sáng sủa), <em>Thân/Ngọ</em> (<strong>火上見金</strong>: kim loại/điện đúc). Màu: #33 Tướng = <strong>vàng</strong> + #57 Thìn = <strong>xanh</strong> → <strong>xanh vàng nhạt</strong>; #46 Thìn &amp; #61 = <strong>đen/sẫm</strong>. ${refBtn(33,'#33')} ${refBtn(46,'#46')} ${refBtn(58,'#58')} ${refBtn(61,'#61')}</li>
+                <li><strong>B6 (Tín hiệu điện thoại tụ lại):</strong> #61 Chu Tước (<span class="zh zh-only">有晶明、光彩...帶口舌文章</span> — <strong>ánh sáng trong suốt + khẩu thiệt + văn chương</strong>) · #07 Ngọ gia Thìn/Khôi Cương (<span class="zh zh-only">午加魁罡...主有信至</span> — <strong>tin tức đưa tới</strong>) · #62 Lục Hợp×Ngọ (<span class="zh zh-only">鏡匣、盒子</span> — <strong>hộp gương + âm thanh</strong>) · #18 Thìn (<em>công văn, văn bản</em>) · Xăm 042 (<em>tinh vi bên trong</em>). ${refBtn(7,'#07')} ${refBtn(18,'#18')} ${refBtn(61,'#61')} ${refBtn(62,'#62')}</li>
+              </ul>
+              <div class="case-sub">Chấm điểm Dự đoán vs Ảnh thật (Redmi Note 14 xanh vàng nhạt)</div>
+              <div class="table-scroll">
+                <table class="data-tbl">
+                  <thead><tr><th>Tiêu chí</th><th>Dự đoán ban đầu</th><th>Thực tế (ảnh)</th><th>Đánh giá</th></tr></thead>
+                  <tbody>
+                    <tr><td>Số lượng / Tình trạng</td><td>1 vật chính lành lặn, dùng tốt</td><td>1 chiếc điện thoại mới nguyên</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Hình &amp; bề mặt</td><td>Dài, cứng, vuông/tròn; mờ nhám (<em>Quan Đới</em>)</td><td>Chữ nhật dài cứng, camera tròn, lưng nhám mờ</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Màu sắc</td><td>Vàng / xanh / đen-sẫm, nhám mờ</td><td>Lưng <strong>xanh vàng nhạt mờ</strong>, viền &amp; camera <strong>đen</strong></td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Chất liệu &amp; sáng</td><td>Gốm/kính + kim loại + phát sáng + hộp gương</td><td>Kính Gorilla Glass, màn hình sáng, thân kim loại/nhựa cứng</td><td><span class="badge-score badge-ok">✅ Đúng</span></td></tr>
+                    <tr><td>Khả năng “đồ ăn”</td><td>Xếp Khả năng B là đồ ăn chua ngọt</td><td>Thiết bị điện tử (không ăn được)</td><td><span class="badge-score badge-miss">❌ Bị nhiễu #38</span></td></tr>
+                    <tr><td>Danh từ chính</td><td>Gom thành “hộp gốm có chữ / sổ tay” (chưa nối #07)</td><td><strong>Điện thoại thông minh</strong></td><td><span class="badge-score badge-miss">❌ Sót chốt #07</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="case-lesson"><strong>Bài học:</strong> Đừng vội xét <em>đồ ăn (#38)</em> khi gặp chuỗi từ khóa công nghệ áp đảo. Nhớ kiểm tra thêm <strong>Tab 2 (#07 <em>Ngọ gia Thìn: có tin tức đưa tới</em>)</strong> ghép với <strong>ánh sáng trong suốt + khẩu thiệt (#61) + hộp gương &amp; âm thanh (#62) + dài cứng (#57)</strong> → chốt thẳng <strong>điện thoại thông minh</strong>!</div>
             </details>
           </div>
         </div>
