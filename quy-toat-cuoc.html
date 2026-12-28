@@ -551,6 +551,163 @@
     .small { font-size: 12px; }
     .mt-2 { margin-top: 8px; }
     .mb-2 { margin-bottom: 8px; }
+    .step6-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step6-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      transition: border-color .14s ease, background .14s ease;
+    }
+    .step6-card.is-done {
+      border-color: color-mix(in srgb, var(--vi-color) 55%, var(--border));
+      background: color-mix(in srgb, var(--vi-bg) 55%, var(--paper));
+    }
+    .step6-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .step6-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .step6-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--vi-color);
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+    .step6-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .step6-card.is-done .step6-num {
+      background: var(--vi-color);
+    }
+    .step6-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .step6-refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .step6-ref {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-alt);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .step6-ref:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .step6-ref.is-tab {
+      color: var(--vi-color);
+      background: var(--vi-bg);
+      border-color: color-mix(in srgb, var(--vi-color) 35%, transparent);
+    }
+    .step6-body {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .step6-body li { margin-bottom: 4px; }
+    .step6-note-inp {
+      width: 100%;
+      margin-top: 8px;
+      padding: 6px 9px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      outline: none;
+    }
+    .step6-note-inp:focus {
+      border-style: solid;
+      border-color: var(--accent);
+    }
+    .step6-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .step6-tips-grid { grid-template-columns: 1fr; }
+    }
+    .step6-tip-box {
+      border: 1px solid var(--border);
+      background: var(--paper-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.6px;
+      line-height: 1.48;
+    }
+    .step6-tip-box h4 {
+      margin: 0 0 5px;
+      font-size: 13px;
+      color: var(--accent);
+    }
+    details.step6-case {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--paper-alt);
+      padding: 8px 12px;
+    }
+    details.step6-case + details.step6-case { margin-top: 8px; }
+    details.step6-case summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--ink);
+      list-style: revert;
+    }
+    details.step6-case[open] summary {
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .step6-color-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+      border: 1px solid rgba(0,0,0,0.2);
+    }
+
     .toast {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       background: var(--ink); color: var(--paper);
@@ -567,7 +724,7 @@
         <span class="seal">鬼撮</span>
         <div class="brand-txt">
           <h1>Bảng Tra Cứu — Miêu Công Xạ Phú Quỷ Toát Cước</h1>
-          <small>Đối chiếu Hán · Việt · 84 mục Thượng / Trung / Hạ Quyển + Tra số &amp; Nguyệt Tướng gia 12 Chi</small>
+          <small>Đối chiếu Hán · Việt · 84 mục + Tra số, Nguyệt Tướng gia 12 Chi &amp; Khung 6 bước đoán vật</small>
         </div>
       </div>
       <div class="top-actions">
@@ -582,6 +739,7 @@
       <button type="button" class="tab-btn" data-tab="wuxing">4. Ngũ Hành 5×5 &amp; Bát Quái</button>
       <button type="button" class="tab-btn" data-tab="rules">5. Khẩu quyết &amp; Phụ lục</button>
       <button type="button" class="tab-btn" data-tab="all">6. Mục lục 84 mục</button>
+      <button type="button" class="tab-btn" data-tab="step6">7. Đoán vật (6 bước)</button>
     </nav>
   </header>
 
@@ -785,6 +943,11 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <!-- TAB 7: KHUNG 6 BƯỚC ĐOÁN VẬT / TÌM VẬT -->
+    <section id="tab-step6" class="tab-pane hidden">
+      <div id="step6Area" style="display:flex;flex-direction:column;gap:12px"></div>
     </section>
   </main>
 
@@ -1687,6 +1850,242 @@
       });
     });
 
+    window._qtcGoTab = (tabId) => {
+      state.tab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('is-active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + tabId));
+      renderActiveTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const STEP6_STORE = 'qtc_step6_notes_v1';
+    let step6State = (() => {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STEP6_STORE) || '{}');
+        return { done: raw.done || {}, notes: raw.notes || {} };
+      } catch {
+        return { done: {}, notes: {} };
+      }
+    })();
+    const saveStep6 = () => {
+      try { localStorage.setItem(STEP6_STORE, JSON.stringify(step6State)); } catch {}
+    };
+
+    function renderStep6() {
+      const refBtn = (num, label) => `<button type="button" class="step6-ref" onclick="window._qtcOpenArt(${num})">${esc(label || '#' + num)}</button>`;
+      const tabBtn = (tid, label) => `<button type="button" class="step6-ref is-tab" onclick="window._qtcGoTab('${tid}')">${esc(label)}</button>`;
+      const dot = (hex) => `<span class="step6-color-dot" style="background:${hex}"></span>`;
+
+      const steps = [
+        {
+          id: 1,
+          title: 'Chốt thần chính & khí Vượng–Tướng',
+          refs: refBtn(25, '#25 Khởi Lệ') + refBtn(26, '#26 Dụng Truyền') + refBtn(82, '#82') + refBtn(83, '#83') + refBtn(84, '#84'),
+          items: [
+            'Đem <strong>Nguyệt Tướng gia giờ chiêm</strong>, chuyên lấy <strong>Sơ truyền (Dụng thần)</strong> làm chính <em>(Trung, Mạt truyền để bổ sung chi tiết &amp; tần suất từ khóa)</em>.',
+            '<strong>Ngày Dương (Cương nhật)</strong>: ưu tiên <strong>Can thượng thần</strong> + Sơ truyền. <strong>Ngày Âm (Nhu nhật)</strong>: xem kỹ <strong>Chi thượng thần</strong>, đối chiếu thêm Can thượng thần và Sơ truyền.',
+            '<strong>Miêu Công tính Vượng–Tướng theo cặp Can ngày</strong> (cứ 2 ngày đổi khí 1 lần, không chỉ theo mùa): <em>Giáp/Ất = Xuân (Mộc vượng) · Bính/Đinh = Hạ (Hỏa vượng) · Mậu/Kỷ = Tứ Quý (Thổ vượng) · Canh/Tân = Thu (Kim vượng) · Nhâm/Quý = Đông (Thủy vượng)</em>.',
+          ],
+          placeholder: 'Ghi chú: Ngày/giờ, Sơ truyền, Can/Chi thượng, khí Vượng/Tướng/Tử/Tù/Hưu...',
+        },
+        {
+          id: 2,
+          title: 'Xét CÓ vật không? 1 món hay nhiều món?',
+          refs: refBtn(34, '#34 Hữu Vô') + refBtn(40, '#40 Tạp Loại') + refBtn(80, '#80 Khóa Danh'),
+          items: [
+            '<strong>Không có vật / lừa rỗng (#34)</strong>: Sơ truyền gặp <em>Thiên Không + Tuần Không</em>, hoặc giờ &amp; Dụng thần đều Không Vong, hoặc Dụng thần Không Vong gia Can ngày.',
+            '<em>Lưu ý:</em> Nếu chỉ có <strong>địa bàn</strong> dưới Sơ truyền rơi Không Vong (trong khi Tam truyền không Không) → vẫn <strong>có vật thật</strong>, nhưng gợi ý <strong>bên trong rỗng/hở</strong>.',
+            '<strong>Số lượng (#40)</strong>: gặp khóa <em>Thiệp Hại, Mão Tinh, Bát Chuyên</em> → <strong>2–4 món / nhiều bộ phận</strong>.',
+            '<strong>Thiếu / Xa / Gần (#80)</strong>: <em>Bất Bị</em> (thiếu khuyết / cũ / kết cấu tách rời) · <em>Phản Ngâm</em> (từ xa tới) · <em>Phục Ngâm</em> (từ ngay chỗ gần).',
+          ],
+          placeholder: 'Ghi chú: Có vật thật? Mấy món? Có Không Vong / Thiệp Hại / Bất Bị không...',
+        },
+        {
+          id: 3,
+          title: 'Hư/Thực (rỗng–đặc) · Sống/Chết · Cạn/Nước',
+          refs: refBtn(35, '#35 Hư Thực') + refBtn(41, '#41 Tử Hoạt') + refBtn(80, '#80'),
+          items: [
+            '<strong>Rỗng hay đặc</strong>: Sơ truyền gặp <strong>Hỏa</strong> = nhiều chỗ rỗng (<em>đa hư</em>); gặp <strong>Mộc / Thủy</strong> hoặc <em>Thủy + Hỏa</em> = nửa rỗng nửa đặc; Tam truyền rơi Không = đặc hóa rỗng.',
+            '<strong>Sống hay chết</strong>: <em>“Sinh tử tiên khán Chi thượng thần”</em> — gặp <strong>Sinh Khí, Nguyệt Yếm, Vượng Tướng</strong> = vật sống; bị khắc, rơi <strong>Tử Tù / Không Vong</strong> = vật chết.',
+            '<strong>Nếu là động vật (#41)</strong>: có cánh → <em>Chu Tước / Dậu</em>; 4 chân → <em>Dần / Bạch Hổ</em>; trơn dài → <em>Thanh Long / Đằng Xà / Lục Hợp / Tỵ</em>.',
+            '<strong>Môi trường</strong>: <em>Thân–Tý–Thìn</em> (nước / ẩm) · <em>Tỵ–Dậu–Sửu</em> (kim, đá, lửa — không ở nước) · <em>Hợi–Mão–Mùi</em> (đất liền gần nước, gỗ nổi) · <em>Dần–Ngọ–Tuất</em> (đường bộ).',
+          ],
+          placeholder: 'Ghi chú: Rỗng hay đặc? Vật sống hay chết? Trên cạn hay gắn với nước...',
+        },
+        {
+          id: 4,
+          title: 'Hình dáng · Mới/Cũ · 2 lớp · Ăn được & Mùi vị',
+          refs: refBtn(29, '#29') + refBtn(30, '#30') + refBtn(37, '#37') + refBtn(38, '#38') + refBtn(39, '#39') + refBtn(42, '#42') + refBtn(43, '#43') + refBtn(44, '#44'),
+          items: [
+            '<strong>Hình dáng theo khí (#37, #44)</strong>: <em>Vượng</em> tròn, mềm/mới · <em>Tướng</em> vuông, non/dài · <em>Tử</em> cứng rắn · <em>Tù</em> vụn nhỏ · <em>Hưu</em> nhẹ, không trọn, nhỏ nhọn.',
+            '<strong>Theo Mạnh / Trọng / Quý</strong> <em>(sách ghi 2 chiều)</em>: <strong>#37</strong>: Mạnh tròn · Trọng vuông · Quý vụn/nhọn; <strong>#80</strong>: Mạnh vuông góc cạnh · Trọng phẳng ngay thẳng · Quý tròn dày chắc.',
+            '<strong>2 lớp trong–ngoài (#42)</strong>: cả Can và Chi ngày đều nhập Tam Truyền → vật có <strong>2 mặt / 2 lớp</strong> rõ rệt.',
+            '<strong>Mới/cũ &amp; 12 Trường Sinh (#29, #30, #39)</strong>: <em>Vượng Tướng, Trường Sinh, Mộc Dục, Lâm Quan</em> = mới, đẹp, còn dùng tốt; <em>Đế Vượng</em> = mới dùng xong / cần dùng gấp; <em>Hưu Tù, Hình Khắc, Suy → Dưỡng</em> = cũ kỹ, trầy sứt.',
+            '<strong>Ăn được không (#38)</strong>: Nhật Thần &amp; Dụng thần <strong>tương sinh + Cát tướng</strong> = ăn được (<em>Bất Bị, Mão Tinh, Bát Chuyên</em> = không ăn được). Vị (#39): gia Mạnh chua · Trọng mặn · Quý ngọt + vị Ngũ Hành.',
+          ],
+          placeholder: 'Ghi chú: Hình dáng? Mới/cũ? Có 2 mặt trong–ngoài? Ăn được không...',
+        },
+        {
+          id: 5,
+          title: 'Chất liệu & Màu sắc (Ma trận 5×5 + #33 + #45)',
+          refs: tabBtn('wuxing', 'Mở Tab 4 (5×5)') + refBtn(32, '#32') + refBtn(33, '#33') + refBtn(45, '#45') + refBtn(46, '#46') + refBtn(47, '#47') + refBtn(81, '#81'),
+          items: [
+            '<strong>Chất liệu (#58 — Tab 4)</strong>: ghép <em>Hành dưới (địa bàn) + Hành trên (thiên bàn)</em>. Chú ý quy đổi hiện đại (vd <em>金上見火</em> = kim loại đúc, thiết bị nhiệt/điện hoặc in nhiệt; <em>火上見水</em> = đồ cũ xước/hỏng).',
+            '<strong>Màu sắc theo khẩu quyết #32 / #33</strong>: <em>“Vượng vi bản sắc, Tướng tòng Tử, Tử Thê, Tù Quỷ, Mẫu tòng Hưu.”</em> — đừng chỉ lấy máy móc 1 màu bản sắc, hãy <strong>phối thêm màu Địa bàn + câu đầu #71–78 + Thiên Tướng (#47, #59–70)</strong> nếu có tín hiệu “trong–ngoài” khác màu.',
+            '<strong>Sắc độ 10 Thiên Can (#45)</strong>: Giáp xanh lục · Ất xanh biếc · Bính đỏ tươi · Đinh tím · Mậu vàng · Kỷ hồng · Canh trắng · Tân xanh lam · Nhâm đen · Quý lục/đỏ sẫm.',
+          ],
+          extraHtml: `
+            <div class="table-scroll mt-2">
+              <table class="data-tbl">
+                <thead>
+                  <tr>
+                    <th class="sticky-col">Hành gốc (#33)</th>
+                    <th>Vượng (bản sắc)</th>
+                    <th>Tướng (con)</th>
+                    <th>Tử (vợ)</th>
+                    <th>Tù (quỷ)</th>
+                    <th>Hưu (mẹ)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="sticky-col">Mộc</td><td>${dot('#1e7e46')}<strong>Xanh</strong></td><td>${dot('#c83228')}Đỏ</td><td>${dot('#d8a61c')}Vàng</td><td>${dot('#f8f8f5')}Trắng</td><td>${dot('#222')}Đen</td></tr>
+                  <tr><td class="sticky-col">Hỏa</td><td>${dot('#c83228')}<strong>Đỏ</strong></td><td>${dot('#d8a61c')}Vàng</td><td>${dot('#f8f8f5')}Trắng</td><td>${dot('#222')}Đen</td><td>${dot('#1e7e46')}Xanh</td></tr>
+                  <tr><td class="sticky-col">Thổ</td><td>${dot('#d8a61c')}<strong>Vàng</strong></td><td>${dot('#f8f8f5')}Trắng</td><td>${dot('#222')}Đen</td><td>${dot('#1e7e46')}Xanh</td><td>${dot('#c83228')}Đỏ</td></tr>
+                  <tr><td class="sticky-col">Kim</td><td>${dot('#f8f8f5')}<strong>Trắng</strong></td><td>${dot('#222')}Đen</td><td>${dot('#1e7e46')}Xanh</td><td>${dot('#c83228')}Đỏ</td><td>${dot('#d8a61c')}Vàng</td></tr>
+                  <tr><td class="sticky-col">Thủy</td><td>${dot('#222')}<strong>Đen</strong></td><td>${dot('#1e7e46')}Xanh</td><td>${dot('#c83228')}Đỏ</td><td>${dot('#d8a61c')}Vàng</td><td>${dot('#f8f8f5')}Trắng</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="small text-muted mt-2"><em>Lưu ý:</em> Bảng #81 (theo Can ngày) trong bản gốc xếp lệch thứ tự so với #33 — nên ưu tiên #32/#33 làm gốc.</div>
+          `,
+          placeholder: 'Ghi chú: Hành dưới/trên (#58)? Màu ngoài / màu trong? Chất liệu...',
+        },
+        {
+          id: 6,
+          title: 'Gọi tên vật cụ thể (đếm tần suất từ khóa lặp!)',
+          refs: tabBtn('god12', 'Tab 1 (Tướng×Chi)') + tabBtn('nguyet', 'Tab 2 (Nguyệt Tướng)') + tabBtn('num', 'Tab 3 (Số & #57)') + tabBtn('wuxing', 'Tab 4 (Bát Quái)'),
+          items: [
+            '<strong>Tra chéo 4 nguồn</strong>: <strong>Tab 1</strong> (<em>Xạ Phú #59–70 + Tổng luận</em>) · <strong>Tab 2</strong> (<em>Nguyệt Tướng gia 12 Chi #01–12</em>) · <strong>Tab 3</strong> (<em>#57 Bát Quái, thân thể, màu</em>) · <strong>Tab 4</strong> (<em>Bát Quái #71–78</em>).',
+            '<strong>Mẹo vàng thực chiến</strong>: Trước khi chốt danh từ, hãy <strong>gom các từ khóa lặp ≥ 2 lần</strong> giữa <em>Can thượng + Sơ truyền + Tổng luận + #57</em> (vd <em>“văn thư / văn chương”</em> lặp 4 lần → ưu tiên giấy / hóa đơn / thẻ; <em>“âm thanh” + “tai” + 3 phần</em> → tai nghe kèm hộp!).',
+            '<strong>Nếu là tìm đồ thất lạc</strong>: ưu tiên hướng theo thứ tự <em>Sơ → Trung → Mạt truyền</em> (và địa bàn của Sơ truyền); <strong>tránh hướng rơi Không Vong</strong>.',
+          ],
+          placeholder: 'Ghi chú: Từ khóa lặp ≥ 2 lần & kết luận vật dự đoán...',
+        },
+      ];
+
+      const doneCount = steps.filter(s => step6State.done[s.id]).length;
+
+      document.getElementById('step6Area').innerHTML = `
+        <div class="panel">
+          <div class="meta-line">
+            <div>
+              <strong style="color:var(--accent);font-size:15px">Khung 6 Bước Đoán Vật / Tìm Vật (Xạ Phú)</strong>
+              <div class="small text-muted">Đánh dấu từng bước &amp; ghi nháp trực tiếp khi xem quẻ (tự lưu trên máy) · Tiến độ: <strong>${doneCount}/6</strong></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button type="button" class="btn small" id="btnStep6Copy">Sao chép nháp</button>
+              <button type="button" class="btn btn-ghost small" id="btnStep6Reset">Đặt lại</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step6-list">
+          ${steps.map(s => {
+            const isDone = !!step6State.done[s.id];
+            const noteVal = step6State.notes[s.id] || '';
+            return `
+              <div class="step6-card${isDone ? ' is-done' : ''}" data-s6-card="${s.id}">
+                <div class="step6-head">
+                  <label class="step6-title-wrap" style="cursor:pointer">
+                    <input type="checkbox" class="step6-check" data-s6-chk="${s.id}"${isDone ? ' checked' : ''} />
+                    <span class="step6-num">Bước ${s.id}</span>
+                    <span class="step6-title">${esc(s.title)}</span>
+                  </label>
+                  <div class="step6-refs">${s.refs}</div>
+                </div>
+                <ul class="step6-body">${s.items.map(it => `<li>${it}</li>`).join('')}</ul>
+                ${s.extraHtml || ''}
+                <input type="text" class="step6-note-inp" data-s6-note="${s.id}" value="${esc(noteVal)}" placeholder="${esc(s.placeholder)}" />
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="panel">
+          <strong style="color:var(--accent);font-size:14px">Mẹo quy đổi tượng cổ → đồ hiện đại &amp; tìm đồ thất lạc</strong>
+          <div class="step6-tips-grid mt-2">
+            <div class="step6-tip-box">
+              <h4>1. Từ khóa hiện đại thường gặp</h4>
+              <div>• <strong>Hỏa / 金上見火 (lò rèn)</strong>: thiết bị điện tử, pin sạc, đèn LED, máy in nhiệt / tem nhãn in.<br>
+              • <strong>Âm thanh (#62) + Tai (#57)</strong>: tai nghe, loa, phụ kiện âm thanh.<br>
+              • <strong>Văn thư / văn chương lặp nhiều lần</strong>: giấy tờ, hóa đơn, sổ tay, thẻ, bao bì có chữ.<br>
+              • <strong>Bất Bị / 火上見水</strong>: đồ cũ trầy xước dăm, dùng dở hoặc kết cấu ghép rời nhiều mảnh.</div>
+            </div>
+            <div class="step6-tip-box">
+              <h4>2. Nếu câu hỏi là “tìm đồ bị thất lạc”</h4>
+              <div>• <strong>Bỏ qua hướng rơi Không Vong</strong> (tránh mất công tìm nhầm hướng).<br>
+              • Dò theo thứ tự <strong>Sơ truyền + Địa bàn Sơ → Trung → Mạt truyền</strong>:<br>
+              <em>Tý Bắc · Sửu/Dần Đông Bắc · Mão Đông · Thìn/Tỵ Đông Nam · Ngọ Nam · Mùi/Thân Tây Nam · Dậu Tây · Tuất/Hợi Tây Bắc.</em><br>
+              • Kết hợp nơi gần đồ vật tương ứng (vd <em>Tý</em> gần nước, <em>Dần</em> tủ/hộp gỗ, <em>Lục Hợp/Thái Âm</em> bị đồ vải/hộp che khuất).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <strong style="color:var(--accent);font-size:14px">2 Ví dụ thực tế đã đối chiếu ảnh</strong>
+          <div class="mt-2">
+            <details class="step6-case">
+              <summary>Ví dụ 1: Ngày Bính Tý · giờ Ất Mùi · Cục 6 (Sơ truyền Tý · Lục Hợp) → Hộp tai nghe Galaxy Buds</summary>
+              <div class="small">
+                • <strong>Thần chính</strong>: Sơ truyền <code>Tý (Lục Hợp · Quan Quỷ)</code> trên <code>Tỵ</code>; Trung <code>Mùi (Thái Âm)</code>; Mạt <code>Dần (Thanh Long)</code>.<br>
+                • <strong>Số lượng &amp; độ mới</strong>: <code>Thiệp Hại</code> (2–4 món → đúng <strong>1 hộp + 2 tai = 3 phần</strong>); <code>火上見水 + Bất Bị + Tù</code> → <strong>đồ cũ, xước dăm</strong>; <code>土上見木</code> → vỏ nhựa cứng.<br>
+                • <strong>Màu sắc</strong>: <code>#72</code> <em>“ngoài sáng trong đen”</em> + <code>#62</code> <em>“xanh trắng”</em> + <code>#33 Tù = đen</code> → <strong>vỏ ngoài trắng, ruột &amp; tai nghe đen, có LED xanh lá nhỏ</strong>.<br>
+                • <strong>Từ khóa trúng</strong>: <code>#62</code> <em>“phát ra âm thanh”</em> + <code>#57 Khảm</code> <em>“nhạc cụ / tai”</em> + <code>#64</code> <em>“rương tủ có lỗ hổng”</em>.
+              </div>
+            </details>
+            <details class="step6-case">
+              <summary>Ví dụ 2: Ngày Bính Tý · giờ Bính Thân · Cục 4 (Sơ truyền Ngọ · Huyền Vũ) → Hóa đơn giấy in nhiệt cuộn tròn</summary>
+              <div class="small">
+                • <strong>Thần chính</strong>: Can thượng <code>Dần (Thanh Long)</code>; Sơ truyền <code>Ngọ (Huyền Vũ)</code> trên <code>Dậu (Không Vong)</code>; Trung <code>Mão (Thiên Không)</code>; Mạt <code>Tý (Lục Hợp)</code>.<br>
+                • <strong>Rỗng, hình dáng &amp; độ mới</strong>: <code>#68 Ngọ + #57 + #76 + đa hư + Dậu Không</code> → <strong>rỗng ruột</strong>; <code>Tứ Trọng + Vượng</code> → <strong>phẳng chữ nhật uốn cong tròn</strong>; <code>Đế Vượng</code> → <strong>mới tinh vừa dùng xong</strong>.<br>
+                • <strong>Từ khóa lặp 4 lần</strong>: <em>“văn thư / văn chương”</em> ở cả <code>#18, #57, #64, #68</code> + <code>#47</code> <em>“tiền bạc”</em> + <code>#64</code> <em>“có lỗ hổng”</em> (tờ bill có vết rách thủng!).<br>
+                • <strong>Bài học màu sắc</strong>: Đừng chỉ lấy <code>Ngọ = đỏ</code> — phải phối địa bàn <code>Dậu Kim (trắng)</code> + <code>#76 “trước trắng sau đỏ”</code> + <code>Huyền Vũ (mực đen)</code> + <code>金上見火</code> (máy in nhiệt) → <strong>giấy trắng chữ đen</strong>.
+              </div>
+            </details>
+          </div>
+        </div>
+      `;
+
+      const area = document.getElementById('step6Area');
+      area.querySelectorAll('[data-s6-chk]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const sid = Number(chk.dataset.s6Chk);
+          step6State.done[sid] = chk.checked;
+          saveStep6();
+          renderStep6();
+        });
+      });
+      area.querySelectorAll('[data-s6-note]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          step6State.notes[Number(inp.dataset.s6Note)] = inp.value;
+          saveStep6();
+        });
+      });
+      document.getElementById('btnStep6Reset').addEventListener('click', () => {
+        step6State = { done: {}, notes: {} };
+        saveStep6();
+        renderStep6();
+        showToast('Đã đặt lại ghi nháp 6 bước');
+      });
+      document.getElementById('btnStep6Copy').addEventListener('click', async () => {
+        const txt = steps.map(s => `[${step6State.done[s.id] ? 'x' : ' '}] Bước ${s.id} - ${s.title}: ${step6State.notes[s.id] || '(chưa ghi)'}`).join('\n');
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Đã sao chép ghi nháp 6 bước');
+        } catch { showToast('Không thể sao chép tự động'); }
+      });
+    }
+
     function renderActiveTab() {
       if (state.tab === 'god12') renderGod12();
       else if (state.tab === 'nguyet') renderNguyet();
@@ -1694,6 +2093,7 @@
       else if (state.tab === 'wuxing') renderWuxing();
       else if (state.tab === 'rules') renderRules();
       else if (state.tab === 'all') renderAll();
+      else if (state.tab === 'step6') renderStep6();
     }
 
     renderActiveTab();
