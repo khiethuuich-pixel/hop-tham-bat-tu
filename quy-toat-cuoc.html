@@ -1023,6 +1023,8 @@
         state[id] = inp.value;
         if (id === 'qGod' && inp.value.trim() && state.godView === 'card') {
           state.godView = 'flat';
+          state.selGod = '';
+          state.selZhi = '';
           syncGodViewBtns();
         }
         renderActiveTab();
@@ -1140,8 +1142,8 @@
               </div>
             </div>
             <div class="intro-strip">
-              <div><strong>Tổng luận Gia lâm (#${g.giaNum}):</strong> ${esc(g.giaIntroVi)}<div class="zh zh-only mt-2">${esc(g.giaIntroZh)}</div></div>
-              <div><strong>Tổng luận Xạ Phú (#${g.xpNum}):</strong> ${esc(g.xpIntroVi)}<div class="zh zh-only mt-2">${esc(g.xpIntroZh)}</div></div>
+              <div><div class="meta-line"><strong>Tổng luận Gia lâm (#${g.giaNum}):</strong><button type="button" class="btn btn-ghost small" style="padding:1px 6px;font-size:11px" onclick="window._qtcOpenArt(${g.giaNum})">Mở #${g.giaNum}</button></div><div class="mt-2">${esc(g.giaIntroVi)}</div><div class="zh zh-only mt-2">${esc(g.giaIntroZh)}</div></div>
+              <div><div class="meta-line"><strong>Tổng luận Xạ Phú (#${g.xpNum}):</strong><button type="button" class="btn btn-ghost small" style="padding:1px 6px;font-size:11px" onclick="window._qtcOpenArt(${g.xpNum})">Mở #${g.xpNum}</button></div><div class="mt-2">${esc(g.xpIntroVi)}</div><div class="zh zh-only mt-2">${esc(g.xpIntroZh)}</div></div>
             </div>
           </div>
           <div class="panel mt-2">
@@ -1214,6 +1216,41 @@
         return;
       }
 
+      const introHits = [];
+      if (q) {
+        for (const g of D.gods) {
+          if (state.selGod && g.zh !== state.selGod) continue;
+          const giaHit = matches(`${g.vi} ${g.zh} ${g.giaIntroVi} ${g.giaIntroZh}`, q);
+          const xpHit = matches(`${g.vi} ${g.zh} ${g.xpIntroVi} ${g.xpIntroZh}`, q);
+          if (giaHit || xpHit) {
+            introHits.push({ g, giaHit, xpHit });
+          }
+        }
+      }
+      const introHitsHtml = introHits.length ? `
+        <div class="panel mb-2" style="border-color:var(--gold);background:var(--gold-soft)">
+          <div class="meta-line mb-2">
+            <strong>Tổng luận Thiên Tướng khớp từ khóa (${introHits.length} tướng · #13–24 / #59–70)</strong>
+            <span class="small text-muted">Bấm “Mở #” để đọc toàn bộ mục gốc</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            ${introHits.map(({g, giaHit, xpHit}) => `
+              <div style="background:var(--paper);border:1px solid var(--border);border-radius:8px;padding:8px 10px">
+                <div class="meta-line mb-2">
+                  <strong style="color:var(--accent)">${esc(g.vi)} <span class="zh zh-only">(${esc(g.zh)})</span></strong>
+                  <div style="display:flex;gap:4px">
+                    ${giaHit ? `<button type="button" class="btn small" style="padding:2px 7px;font-size:11px" onclick="window._qtcOpenArt(${g.giaNum})">Mở #${g.giaNum}</button>` : ''}
+                    ${xpHit ? `<button type="button" class="btn small" style="padding:2px 7px;font-size:11px" onclick="window._qtcOpenArt(${g.xpNum})">Mở #${g.xpNum}</button>` : ''}
+                  </div>
+                </div>
+                ${giaHit ? `<div class="small"><strong>Tổng luận Gia lâm (#${g.giaNum}):</strong> ${hi(g.giaIntroVi, q)}<div class="zh zh-only">${hi(g.giaIntroZh, q)}</div></div>` : ''}
+                ${xpHit ? `<div class="small${giaHit ? ' mt-2' : ''}"><strong>Tổng luận Xạ Phú (#${g.xpNum}):</strong> ${hi(g.xpIntroVi, q)}<div class="zh zh-only">${hi(g.xpIntroZh, q)}</div></div>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
       const rows = [];
       for (const g of D.gods) {
         if (state.selGod && g.zh !== state.selGod) continue;
@@ -1225,11 +1262,11 @@
           rows.push({ g, z, e });
         }
       }
-      if (!rows.length) {
+      if (!rows.length && !introHits.length) {
         area.innerHTML = `<div class="panel empty-box">Không tìm thấy dòng nào khớp với "<strong>${esc(q)}</strong>".</div>`;
         return;
       }
-      area.innerHTML = `
+      const tableHtml = rows.length ? `
         <div class="panel">
           <div class="meta-line mb-2">
             <strong>Hiển thị ${rows.length} / 144 tổ hợp Thiên Tướng × Địa Chi</strong>
@@ -1258,7 +1295,8 @@
             </table>
           </div>
         </div>
-      `;
+      ` : '';
+      area.innerHTML = introHitsHtml + tableHtml;
       area.querySelectorAll('tbody tr').forEach(tr => {
         tr.addEventListener('click', () => openGodZhiModal(tr.dataset.fg, tr.dataset.fz));
       });
