@@ -751,6 +751,375 @@
       line-height: 1.46;
     }
 
+    /* Mini Đại Lục Nhâm charts inside Step 6 case studies */
+    .el-moc { color: #1c7c48; }
+    .el-hoa { color: #c2362a; }
+    .el-tho { color: #9c6a12; }
+    .el-kim { color: #5b616a; }
+    .el-thuy { color: #1f69b2; }
+    [data-theme="dark"] .el-moc { color: #61d392; }
+    [data-theme="dark"] .el-hoa { color: #f07b6d; }
+    [data-theme="dark"] .el-tho { color: #e6ba63; }
+    [data-theme="dark"] .el-kim { color: #c5cbd4; }
+    [data-theme="dark"] .el-thuy { color: #6eb3f2; }
+
+    .mini-dlr {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 6px 0 10px;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+    .mini-dlr-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 7px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .mini-dlr-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-weight: 800;
+      font-size: 11.5px;
+    }
+    .mini-dlr-time {
+      font-size: 11.2px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .mini-dlr-dich {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+    }
+    .mini-hex-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 68px;
+    }
+    .mini-hex {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 44px;
+    }
+    .mini-hex-line {
+      position: relative;
+      height: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mini-hex-line.is-yang::before {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      border-radius: 1px;
+    }
+    .mini-hex-line.is-yin::before,
+    .mini-hex-line.is-yin::after {
+      content: "";
+      display: block;
+      width: 43%;
+      height: 100%;
+      background: var(--ink);
+      border-radius: 1px;
+    }
+    .mini-hex-line.is-active::before,
+    .mini-hex-line.is-active::after {
+      background: var(--accent);
+    }
+    .mini-hex-dot {
+      position: absolute;
+      right: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .mini-hex-name {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .mini-dich-info {
+      font-size: 11.4px;
+      line-height: 1.42;
+      min-width: 0;
+    }
+    .mini-dich-hao {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 1px 7px;
+      margin-bottom: 3px;
+    }
+    .mini-dich-xam {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      border-top: 1px dotted var(--border);
+      padding-top: 3px;
+    }
+    .mini-dlr-sec-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      margin: 6px 0 3px;
+    }
+    .mini-dlr-tt {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .mini-dlr-tt-row {
+      display: grid;
+      grid-template-columns: 34px 1fr 1fr 1fr minmax(92px, 1.35fr);
+      gap: 4px;
+      align-items: center;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+    .mini-dlr-tt-row .tt-role {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mini-dlr-tt-row .tt-cell {
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .mini-dlr-tt-row .tt-cell small {
+      font-weight: 600;
+      font-size: 10.5px;
+      margin-left: 2px;
+    }
+    .mini-dlr-tt-row .tt-ge {
+      font-size: 10.6px;
+      color: var(--ink-muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-kong-box {
+      display: inline-block;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      padding: 0 3px;
+      line-height: 1.15;
+    }
+    .mini-dlr-tk {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .mini-dlr-tk-col {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 3px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 0;
+    }
+    .mini-dlr-tk-head {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .mini-dlr-tk-sub {
+      font-size: 9.4px;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .mini-dlr-tk-item {
+      font-size: 12.2px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .mini-dlr-tk-item small {
+      font-size: 9.8px;
+      font-weight: 600;
+      margin-left: 1px;
+    }
+    .mini-dlr-grid-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-bottom: 7px;
+    }
+    .mini-dlr-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(74px, 1fr));
+      gap: 3px;
+      min-width: 305px;
+    }
+    .mini-dlr-cell {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 5px;
+      min-height: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .mini-dlr-cell.is-kong {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: color-mix(in srgb, var(--accent-soft) 32%, var(--paper-alt));
+    }
+    .mini-cell-top,
+    .mini-cell-bot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2px;
+      font-size: 9.6px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .mini-cell-mid {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+      padding: 2px 0;
+      white-space: nowrap;
+    }
+    .mini-cell-mid small {
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    .mini-cell-bot .mini-dgod { opacity: 0.8; font-weight: 600; }
+    .mini-cell-bot .mini-dzhi { font-weight: 700; color: var(--ink-muted); }
+    .mini-dlr-center {
+      grid-column: 2 / 4;
+      grid-row: 2 / 4;
+      background: var(--gold-soft);
+      border: 1px solid color-mix(in srgb, var(--gold) 38%, var(--border));
+      border-radius: 8px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 3px;
+    }
+    .mini-center-day { font-weight: 800; font-size: 13px; color: var(--accent); line-height: 1.25; }
+    .mini-center-ju { font-weight: 700; font-size: 11.4px; color: var(--ink); line-height: 1.28; }
+    .mini-center-ge { font-size: 10.6px; color: var(--ink-muted); line-height: 1.32; }
+    .mini-dlr-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .mini-dlr-meta span { white-space: nowrap; }
+    .mini-dlr-raw {
+      margin-top: 7px;
+      border: 1px dashed var(--border-strong);
+      border-radius: 7px;
+      padding: 5px 8px;
+      background: var(--paper-alt);
+    }
+    .mini-dlr-raw summary {
+      cursor: pointer;
+      font-size: 11.3px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      list-style: revert;
+    }
+    .mini-dlr-raw[open] summary { color: var(--accent); margin-bottom: 6px; }
+    .mini-dlr-raw img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .mini-raw-miss {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-style: italic;
+      padding: 4px 0;
+    }
+    body.hide-zh .mini-dlr-tt-row .tt-cell small,
+    body.hide-zh .mini-dlr-tk-item small,
+    body.hide-zh .mini-cell-mid small { margin-left: 0; }
+    @media (max-width: 440px) {
+      .mini-dlr { padding: 8px 7px; }
+      .mini-dlr-dich { grid-template-columns: 1fr; text-align: center; }
+      .mini-hex-wrap { margin: 0 auto; }
+      .mini-dlr-tt-row {
+        grid-template-columns: 32px 1fr 1fr 1fr;
+        padding: 3px 6px;
+      }
+      .mini-dlr-tt-row .tt-ge {
+        grid-column: 2 / -1;
+        text-align: left;
+        font-size: 10px;
+      }
+      .mini-dlr-cell { padding: 3px 3px; min-height: 54px; }
+      .mini-cell-top, .mini-cell-bot { font-size: 8.8px; }
+      .mini-cell-mid { font-size: 13.5px; }
+      .mini-cell-mid small { font-size: 9px; }
+      .mini-dlr-tk-item { font-size: 11px; }
+      .mini-dlr-tk-item small { font-size: 9px; }
+    }
+
     .toast {
       position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
       background: var(--ink); color: var(--paper);
@@ -1914,6 +2283,261 @@
       try { localStorage.setItem(STEP6_STORE, JSON.stringify(step6State)); } catch {}
     };
 
+    const DLR_EL = {
+      '甲':'el-moc','乙':'el-moc','寅':'el-moc','卯':'el-moc','龍':'el-moc','合':'el-moc',
+      '丙':'el-hoa','丁':'el-hoa','巳':'el-hoa','午':'el-hoa','蛇':'el-hoa','朱':'el-hoa',
+      '戊':'el-tho','己':'el-tho','辰':'el-tho','戌':'el-tho','丑':'el-tho','未':'el-tho','勾':'el-tho','空':'el-tho','常':'el-tho','貴':'el-tho',
+      '庚':'el-kim','辛':'el-kim','申':'el-kim','酉':'el-kim','虎':'el-kim','陰':'el-kim',
+      '壬':'el-thuy','癸':'el-thuy','亥':'el-thuy','子':'el-thuy','玄':'el-thuy','后':'el-thuy',
+    };
+    const MINI_CHARTS = [
+      {
+        title: 'Cục 6 · Can thượng Tý',
+        time: '28/12/2026 · 14:23',
+        dayNote: 'Cương nhật',
+        dayZh: '丙子日', dayVi: 'Ngày Bính Tý',
+        juZh: '第六局 · 干上子', juVi: 'Cục 6 · Can thượng Tý',
+        geZh: '涉害、四絕、不備、亂首', geVi: 'Thiệp Hại, Tứ Tuyệt, Bất Bị, Loạn Thủ',
+        dich: {
+          lines: [1,0,0,0,0,0], active: 5,
+          nameZh: '山地剝', nameVi: 'Sơn Địa Bác',
+          haoZh: '初六', haoVi: 'Giờ Ngọ → Hào 1 · Sơ Lục',
+          meanZh: '去舊生新之意 · 群陰剝陽之象',
+          meanVi: 'Cũ tàn đi để mầm mới sinh · Quần âm lấn át bào mòn dương khí',
+          xamTitle: 'Xăm 313',
+          xamText: 'Canh ngưu phục ngoạt · Tịch thổ khai cương · Tọa khán thu hoạch · Thử tắc đạo lương',
+        },
+        pillars: [['Năm','丙','午','Bính','Ngọ'],['Tháng','庚','子','Canh','Tý'],['Ngày','丙','子','Bính','Tý'],['Giờ','乙','未','Ất','Mùi'],['Hoạt','甲','午','Giáp','Ngọ']],
+        yueJiang: ['丑','Sửu'], xunShou: ['甲戌','Giáp Tuất'],
+        kong: [['申','Thân'],['酉','Dậu']], star: ['金匱','Kim Quỹ (Âm)'],
+        tamTruyen: [
+          ['官','Quan','丙','Bính','子','Tý','合','Hợp','反目','Phản Mục',false],
+          ['子','Tử','癸','Quý','未','Mùi','陰','Âm','卷書','Quyển Thư',false],
+          ['父','Phụ','戊','Mậu','寅','Dần','龍','Long','乘雲','Thừa Vân',false],
+        ],
+        tuKhoa: [
+          ['四課','Khóa 4',['龍','Long'],['寅','Dần'],['未','Mùi'],'乘雲','Thừa Vân'],
+          ['三課','Khóa 3',['陰','Âm'],['未','Mùi'],['子','Tý'],'卷書','Quyển Thư'],
+          ['二課','Khóa 2',['陰','Âm'],['未','Mùi'],['子','Tý'],'卷書','Quyển Thư'],
+          ['一課','Khóa 1',['合','Hợp'],['子','Tý'],['丙','Bính'],'反目','Phản Mục'],
+        ],
+        grid: [
+          [1,1,'合','Hợp','丙','子','Tý',false,'蛇','Xà','巳','Tỵ'],
+          [1,2,'勾','Câu','丁','丑','Sửu',false,'朱','Tước','午','Ngọ'],
+          [1,3,'龍','Long','戊','寅','Dần',false,'合','Hợp','未','Mùi'],
+          [1,4,'空','Không','己','卯','Mão',false,'勾','Câu','申','Thân'],
+          [2,1,'朱','Tước','乙','亥','Hợi',false,'貴','Quý','辰','Thìn'],
+          [2,4,'虎','Hổ','庚','辰','Thìn',false,'龍','Long','酉','Dậu'],
+          [3,1,'蛇','Xà','甲','戌','Tuất',false,'后','Hậu','卯','Mão'],
+          [3,4,'常','Thường','辛','巳','Tỵ',false,'空','Không','戌','Tuất'],
+          [4,1,'貴','Quý','','酉','Dậu',true,'陰','Âm','寅','Dần'],
+          [4,2,'后','Hậu','','申','Thân',true,'玄','Huyền','丑','Sửu'],
+          [4,3,'陰','Âm','癸','未','Mùi',false,'常','Thường','子','Tý'],
+          [4,4,'玄','Huyền','壬','午','Ngọ',false,'虎','Hổ','亥','Hợi'],
+        ],
+        img: 'charts/case1.png',
+        imgAlt: 'Ảnh chụp lá số gốc Ví dụ 1 — Bính Tý Cục 6',
+      },
+      {
+        title: 'Cục 4 · Can thượng Dần',
+        time: '',
+        dayNote: 'Cương nhật',
+        dayZh: '丙子日', dayVi: 'Ngày Bính Tý',
+        juZh: '第四局 · 干上寅', juVi: 'Cục 4 · Can thượng Dần',
+        geZh: '元首、三交、二煩、軒蓋', geVi: 'Nguyên Thủ, Tam Giao, Nhị Phiền, Hiên Cái',
+        dich: null,
+        pillars: [['Năm','丙','午','Bính','Ngọ'],['Tháng','庚','子','Canh','Tý'],['Ngày','丙','子','Bính','Tý'],['Giờ','丙','申','Bính','Thân'],['Hoạt','壬','辰','Nhâm','Thìn']],
+        yueJiang: ['丑','Sửu'], xunShou: ['甲戌','Giáp Tuất'],
+        kong: [['申','Thân'],['酉','Dậu']], star: ['金匱','Kim Quỹ (Âm)'],
+        tamTruyen: [
+          ['兄','Huynh','壬','Nhâm','午','Ngọ','玄','Huyền','截路','Tiệt Lộ',false],
+          ['父','Phụ','己','Kỷ','卯','Mão','空','Không','被制','Bị Chế',false],
+          ['官','Quan','丙','Bính','子','Tý','合','Hợp','反目','Phản Mục',false],
+        ],
+        tuKhoa: [
+          ['四課','Khóa 4',['玄','Huyền'],['午','Ngọ'],['酉','Dậu'],'截路','Tiệt Lộ'],
+          ['三課','Khóa 3',['貴','Quý'],['酉','Dậu'],['子','Tý'],'入私門','Nhập Tư'],
+          ['二課','Khóa 2',['朱','Tước'],['亥','Hợi'],['寅','Dần'],'墮水','Đọa Thủy'],
+          ['一課','Khóa 1',['龍','Long'],['寅','Dần'],['丙','Bính'],'乘雲','Thừa Vân'],
+        ],
+        grid: [
+          [1,1,'龍','Long','戊','寅','Dần',false,'合','Hợp','巳','Tỵ'],
+          [1,2,'空','Không','己','卯','Mão',false,'勾','Câu','午','Ngọ'],
+          [1,3,'虎','Hổ','庚','辰','Thìn',false,'龍','Long','未','Mùi'],
+          [1,4,'常','Thường','辛','巳','Tỵ',false,'空','Không','申','Thân'],
+          [2,1,'勾','Câu','丁','丑','Sửu',false,'朱','Tước','辰','Thìn'],
+          [2,4,'玄','Huyền','壬','午','Ngọ',false,'虎','Hổ','酉','Dậu'],
+          [3,1,'合','Hợp','丙','子','Tý',false,'蛇','Xà','卯','Mão'],
+          [3,4,'陰','Âm','癸','未','Mùi',false,'常','Thường','戌','Tuất'],
+          [4,1,'朱','Tước','乙','亥','Hợi',false,'貴','Quý','寅','Dần'],
+          [4,2,'蛇','Xà','甲','戌','Tuất',false,'后','Hậu','丑','Sửu'],
+          [4,3,'貴','Quý','','酉','Dậu',true,'陰','Âm','子','Tý'],
+          [4,4,'后','Hậu','','申','Thân',true,'玄','Huyền','亥','Hợi'],
+        ],
+        img: 'charts/case2.png',
+        imgAlt: 'Ảnh chụp lá số gốc Ví dụ 2 — Bính Tý Cục 4',
+      },
+      {
+        title: 'Cục 11 · Can thượng Mùi',
+        time: '28/12/2026 · 16:26',
+        dayNote: 'Cương nhật',
+        dayZh: '丙子日', dayVi: 'Ngày Bính Tý',
+        juZh: '第十一局 · 干上未', juVi: 'Cục 11 · Can thượng Mùi',
+        geZh: '重審、間傳、勵德、登三天', geVi: 'Trùng Thẩm, Gian Truyền, Lệ Đức, Đăng Tam Thiên',
+        dich: {
+          lines: [1,1,1,1,0,0], active: 0,
+          nameZh: '天山遁', nameVi: 'Thiên Sơn Độn',
+          haoZh: '上九', haoVi: 'Giờ Hợi → Hào 6 · Thượng Cửu',
+          meanZh: '韜光養晦之意 · 掘井無泉之象',
+          meanVi: 'Ẩn mình giấu sáng chờ thời · Đào giếng chưa chạm mạch nước nguồn',
+          xamTitle: 'Xăm 042',
+          xamText: 'Ẩn trung hiển · Hiển trung vi · Cá trung hữu huyền cơ · Tham đắc thấu liễu · Trực thượng tiên thê',
+        },
+        pillars: [['Năm','丙','午','Bính','Ngọ'],['Tháng','庚','子','Canh','Tý'],['Ngày','丙','子','Bính','Tý'],['Giờ','丙','申','Bính','Thân'],['Hoạt','己','亥','Kỷ','Hợi']],
+        yueJiang: ['丑','Sửu'], xunShou: ['甲戌','Giáp Tuất'],
+        kong: [['申','Thân'],['酉','Dậu']], star: ['金匱','Kim Quỹ (Âm)'],
+        tamTruyen: [
+          ['子','Tử','庚','Canh','辰','Thìn','龍','Long','飛天','Phi Thiên',false],
+          ['兄','Huynh','壬','Nhâm','午','Ngọ','合','Hợp','升堂','Thăng Đường',false],
+          ['財','Tài','空','Không','申','Thân','蛇','Xà','噬劍','Phệ Kiếm',true],
+        ],
+        tuKhoa: [
+          ['四課','Khóa 4',['龍','Long'],['辰','Thìn'],['寅','Dần'],'飛天','Phi Thiên'],
+          ['三課','Khóa 3',['虎','Hổ'],['寅','Dần'],['子','Tý'],'登山','Đăng Sơn'],
+          ['二課','Khóa 2',['貴','Quý'],['酉','Dậu'],['未','Mùi'],'入私門','Nhập Tư'],
+          ['一課','Khóa 1',['朱','Tước'],['未','Mùi'],['丙','Bính'],'臨墳','Lâm Phần'],
+        ],
+        grid: [
+          [1,1,'朱','Tước','癸','未','Mùi',false,'勾','Câu','巳','Tỵ'],
+          [1,2,'蛇','Xà','','申','Thân',true,'合','Hợp','午','Ngọ'],
+          [1,3,'貴','Quý','','酉','Dậu',true,'朱','Tước','未','Mùi'],
+          [1,4,'后','Hậu','甲','戌','Tuất',false,'蛇','Xà','申','Thân'],
+          [2,1,'合','Hợp','壬','午','Ngọ',false,'龍','Long','辰','Thìn'],
+          [2,4,'陰','Âm','乙','亥','Hợi',false,'貴','Quý','酉','Dậu'],
+          [3,1,'勾','Câu','辛','巳','Tỵ',false,'空','Không','卯','Mão'],
+          [3,4,'玄','Huyền','丙','子','Tý',false,'后','Hậu','戌','Tuất'],
+          [4,1,'龍','Long','庚','辰','Thìn',false,'虎','Hổ','寅','Dần'],
+          [4,2,'空','Không','己','卯','Mão',false,'常','Thường','丑','Sửu'],
+          [4,3,'虎','Hổ','戊','寅','Dần',false,'玄','Huyền','子','Tý'],
+          [4,4,'常','Thường','丁','丑','Sửu',false,'陰','Âm','亥','Hợi'],
+        ],
+        img: 'charts/case3.png',
+        imgAlt: 'Ảnh chụp lá số gốc Ví dụ 3 — Bính Tý Cục 11',
+      },
+    ];
+
+    function renderMiniDlrChart(idx) {
+      const c = MINI_CHARTS[idx];
+      if (!c) return '';
+      const cls = (ch) => DLR_EL[ch] || '';
+
+      const dichHtml = c.dich ? `
+        <div class="mini-dlr-dich">
+          <div class="mini-hex-wrap">
+            <div class="mini-hex" aria-label="${esc(c.dich.nameVi)}">
+              ${c.dich.lines.map((v, i) => `
+                <div class="mini-hex-line ${v ? 'is-yang' : 'is-yin'}${i === c.dich.active ? ' is-active' : ''}">
+                  ${i === c.dich.active ? '<span class="mini-hex-dot"></span>' : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="mini-hex-name">
+              <div class="zh zh-only">${esc(c.dich.nameZh)}</div>
+              <div>${esc(c.dich.nameVi)}</div>
+            </div>
+          </div>
+          <div class="mini-dich-info">
+            <span class="mini-dich-hao">${esc(c.dich.haoVi)} <span class="zh zh-only">(${esc(c.dich.haoZh)})</span></span>
+            <div><span class="zh zh-only">${esc(c.dich.meanZh)} · </span>${esc(c.dich.meanVi)}</div>
+            <div class="mini-dich-xam"><strong>${esc(c.dich.xamTitle)}:</strong> ${esc(c.dich.xamText)}</div>
+          </div>
+        </div>
+      ` : '';
+
+      const ttHtml = c.tamTruyen.map(([rZh, rVi, canZh, canVi, zhiZh, zhiVi, gZh, gVi, geZh, geVi, isK]) => {
+        const canCls = (isK && canZh === '空') ? 'text-muted' : cls(canZh);
+        const zhiInner = `<span class="zh zh-only">${esc(zhiZh)}</span><small>${esc(zhiVi)}</small>`;
+        return `
+          <div class="mini-dlr-tt-row">
+            <span class="tt-role"><span class="zh zh-only">${esc(rZh)} </span>${esc(rVi)}</span>
+            <span class="tt-cell ${canCls}"><span class="zh zh-only">${esc(canZh)}</span><small>${esc(canVi)}</small></span>
+            <span class="tt-cell ${cls(zhiZh)}">${isK ? `<span class="mini-kong-box">${zhiInner}</span>` : zhiInner}</span>
+            <span class="tt-cell ${cls(gZh)}"><span class="zh zh-only">${esc(gZh)}</span><small>${esc(gVi)}</small></span>
+            <span class="tt-ge">(<span class="zh zh-only">${esc(geZh)} · </span>${esc(geVi)})</span>
+          </div>
+        `;
+      }).join('');
+
+      const tkHtml = c.tuKhoa.map(([nZh, nVi, god, top, bot, sZh, sVi]) => `
+        <div class="mini-dlr-tk-col">
+          <div class="mini-dlr-tk-head"><span class="zh zh-only">${esc(nZh)} </span>${esc(nVi)}</div>
+          <div class="mini-dlr-tk-sub">(<span class="zh zh-only">${esc(sZh)} · </span>${esc(sVi)})</div>
+          <div class="mini-dlr-tk-item ${cls(god[0])}"><span class="zh zh-only">${esc(god[0])}</span><small>${esc(god[1])}</small></div>
+          <div class="mini-dlr-tk-item ${cls(top[0])}"><span class="zh zh-only">${esc(top[0])}</span><small>${esc(top[1])}</small></div>
+          <div class="mini-dlr-tk-item ${cls(bot[0])}"><span class="zh zh-only">${esc(bot[0])}</span><small>${esc(bot[1])}</small></div>
+        </div>
+      `).join('');
+
+      const cellsHtml = c.grid.map(([row, col, tGZh, tGVi, dunZh, tZZh, tZVi, isK, dGZh, dGVi, dZZh, dZVi]) => `
+        <div class="mini-dlr-cell${isK ? ' is-kong' : ''}" style="grid-row:${row};grid-column:${col}">
+          <div class="mini-cell-top">
+            <span class="${cls(tGZh)}"><span class="zh zh-only">${esc(tGZh)} </span>${esc(tGVi)}</span>
+            <span class="${dunZh ? cls(dunZh) : 'text-muted'}">${dunZh ? `<span class="zh zh-only">${esc(dunZh)}</span>` : '空'}</span>
+          </div>
+          <div class="mini-cell-mid ${cls(tZZh)}">
+            ${isK ? `<span class="mini-kong-box"><span class="zh zh-only">${esc(tZZh)}</span><small>${esc(tZVi)}</small></span>` : `<span class="zh zh-only">${esc(tZZh)}</span><small>${esc(tZVi)}</small>`}
+          </div>
+          <div class="mini-cell-bot">
+            <span class="mini-dgod ${cls(dGZh)}"><span class="zh zh-only">${esc(dGZh)} </span>${esc(dGVi)}</span>
+            <span class="mini-dzhi"><span class="zh zh-only">${esc(dZZh)} </span>${esc(dZVi)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const pillarsHtml = c.pillars.map(([lbl, cZh, zZh, cVi, zVi]) =>
+        `<span><strong>${esc(lbl)}:</strong> <span class="${cls(cZh)}"><span class="zh zh-only">${esc(cZh)}</span>${esc(cVi)}</span> <span class="${cls(zZh)}"><span class="zh zh-only">${esc(zZh)}</span>${esc(zVi)}</span></span>`
+      ).join('');
+
+      return `
+        <div class="mini-dlr">
+          <div class="mini-dlr-head">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+              <span class="mini-dlr-badge">Quẻ Đại Lục Nhâm · ${esc(c.title)}</span>
+              <span class="mini-dlr-time">${esc(c.dayNote)}</span>
+            </div>
+            ${c.time ? `<span class="mini-dlr-time">Khởi quẻ: ${esc(c.time)}</span>` : ''}
+          </div>
+          ${dichHtml}
+          <div class="mini-dlr-sec-lbl">Tam Truyền (Sơ → Trung → Mạt)</div>
+          <div class="mini-dlr-tt">${ttHtml}</div>
+          <div class="mini-dlr-sec-lbl">Tứ Khóa (K4 → K1)</div>
+          <div class="mini-dlr-tk">${tkHtml}</div>
+          <div class="mini-dlr-sec-lbl">Thiên – Địa Bàn (4×4)</div>
+          <div class="mini-dlr-grid-wrap">
+            <div class="mini-dlr-grid">
+              ${cellsHtml}
+              <div class="mini-dlr-center">
+                <div class="mini-center-day"><span class="zh zh-only">${esc(c.dayZh)} </span>${esc(c.dayVi)}</div>
+                <div class="mini-center-ju"><span class="zh zh-only">${esc(c.juZh)}<br></span>${esc(c.juVi)}</div>
+                <div class="mini-center-ge"><span class="zh zh-only">${esc(c.geZh)}<br></span>${esc(c.geVi)}</div>
+              </div>
+            </div>
+          </div>
+          <div class="mini-dlr-meta">
+            ${pillarsHtml}
+            <span><strong>Nguyệt tướng:</strong> <span class="${cls(c.yueJiang[0])}"><span class="zh zh-only">${esc(c.yueJiang[0])} </span>${esc(c.yueJiang[1])}</span></span>
+            <span><strong>Tuần thủ:</strong> <span class="zh zh-only">${esc(c.xunShou[0])} </span>${esc(c.xunShou[1])}</span>
+            <span><strong>Không vong:</strong> ${c.kong.map(([kz, kv]) => `<span class="mini-kong-box"><span class="zh zh-only">${esc(kz)} </span>${esc(kv)}</span>`).join(' ')}</span>
+            <span><strong>Trực nhật tinh:</strong> <span class="zh zh-only">${esc(c.star[0])} </span>${esc(c.star[1])}</span>
+          </div>
+          <details class="mini-dlr-raw">
+            <summary>Xem ảnh chụp lá số gốc</summary>
+            <img src="${esc(c.img)}" loading="lazy" alt="${esc(c.imgAlt)}" data-mini-raw="1" />
+          </details>
+        </div>
+      `;
+    }
+
     function renderStep6() {
       const refBtn = (num, label) => `<button type="button" class="step6-ref" onclick="window._qtcOpenArt(${num})">${esc(label || '#' + num)}</button>`;
       const tabBtn = (tid, label) => `<button type="button" class="step6-ref is-tab" onclick="window._qtcGoTab('${tid}')">${esc(label)}</button>`;
@@ -2086,13 +2710,7 @@
             <!-- CASE 1 -->
             <details class="step6-case" open>
               <summary>Ví dụ 1: Bính Tý · Ất Mùi · Cục 6 (Sơ Tý · Lục Hợp) → Hộp tai nghe Samsung Galaxy Buds</summary>
-              <div class="case-meta">
-                <strong>Khởi quẻ:</strong> 28/12/2026 · 14:23 &nbsp;|&nbsp; <strong>Tứ Trụ:</strong> Bính Ngọ · Canh Tý · <strong>Bính Tý</strong> (Cương) · Ất Mùi (Hoạt: Giáp Ngọ)<br>
-                <strong>Nguyệt Tướng:</strong> Sửu &nbsp;|&nbsp; <strong>Tuần Thủ:</strong> Giáp Tuất &nbsp;|&nbsp; <strong>Không Vong:</strong> Thân, Dậu<br>
-                <strong>Cách cục:</strong> Thiệp Hại, Tứ Tuyệt, Bất Bị, Loạn Thủ &nbsp;|&nbsp; <strong>Kinh Dịch:</strong> Sơn Địa Bác (Hào 1) · Xăm 313<br>
-                <strong>Tứ Khóa:</strong> K1 Bính→Tý (Hợp) · K2/K3 Tý→Mùi (Âm) · K4 Mùi→Dần (Long)<br>
-                <strong>Tam Truyền:</strong> Sơ <strong>Bính Tý</strong> (Lục Hợp · Quan) / <em>Tỵ</em> → Trung <strong>Quý Mùi</strong> (Thái Âm · Tử) / <em>Tý</em> → Mạt <strong>Mậu Dần</strong> (Thanh Long · Phụ) / <em>Mùi</em>
-              </div>
+              ${renderMiniDlrChart(0)}
               <div class="case-sub">Quá trình luận 6 bước &amp; trích dẫn gốc</div>
               <ul class="case-steps">
                 <li><strong>B1 (Thần chính &amp; khí):</strong> Cương nhật → Can thượng &amp; Sơ truyền trùng <strong>Tý (Thủy) · Lục Hợp</strong> trên địa bàn <strong>Tỵ (Hỏa)</strong>. Ngày Bính (Hạ) → Thủy khắc Hỏa = <strong>Quan Quỷ / Tù khí</strong>. ${refBtn(25,'#25')} ${refBtn(26,'#26')} ${refBtn(82,'#82')}</li>
@@ -2122,13 +2740,7 @@
             <!-- CASE 2 -->
             <details class="step6-case">
               <summary>Ví dụ 2: Bính Tý · Bính Thân · Cục 4 (Sơ Ngọ · Huyền Vũ) → Tờ hóa đơn giấy in nhiệt cuộn tròn</summary>
-              <div class="case-meta">
-                <strong>Tứ Trụ:</strong> Bính Ngọ · Canh Tý · <strong>Bính Tý</strong> (Cương) · Bính Thân (Hoạt: Nhâm Thìn)<br>
-                <strong>Nguyệt Tướng:</strong> Sửu &nbsp;|&nbsp; <strong>Tuần Thủ:</strong> Giáp Tuất &nbsp;|&nbsp; <strong>Không Vong:</strong> Thân, Dậu<br>
-                <strong>Cách cục:</strong> Nguyên Thủ, Tam Giao, Nhị Phiền, Hiên Cái<br>
-                <strong>Tứ Khóa:</strong> K1 Bính→Dần (Long) · K2 Dần→Hợi (Tước) · K3 Tý→Dậu (Quý · <em>Không</em>) · K4 Dậu→Ngọ (Huyền)<br>
-                <strong>Tam Truyền:</strong> Sơ <strong>Nhâm Ngọ</strong> (Huyền Vũ · Huynh) / <em>Dậu (Không)</em> → Trung <strong>Kỷ Mão</strong> (Thiên Không · Phụ) / <em>Ngọ</em> → Mạt <strong>Bính Tý</strong> (Lục Hợp · Quan) / <em>Mão</em>
-              </div>
+              ${renderMiniDlrChart(1)}
               <div class="case-sub">Quá trình luận 6 bước &amp; trích dẫn gốc</div>
               <ul class="case-steps">
                 <li><strong>B1 (Thần chính &amp; khí):</strong> Cương nhật → Can thượng <strong>Dần (Thanh Long)</strong> trên Tỵ + Sơ truyền <strong>Ngọ (Huyền Vũ)</strong> trên <strong>Dậu (Kim · Không Vong)</strong>. Ngày Bính (Hạ) → Hỏa = <strong>Vượng khí</strong> (12 Trường Sinh tại Ngọ = <strong>Đế Vượng</strong>). ${refBtn(25,'#25')} ${refBtn(39,'#39')} ${refBtn(82,'#82')}</li>
@@ -2158,13 +2770,7 @@
             <!-- CASE 3 -->
             <details class="step6-case">
               <summary>Ví dụ 3: Bính Tý · Bính Thân · Cục 11 (Sơ Thìn · Thanh Long) → Điện thoại Redmi Note 14 (xanh vàng nhạt)</summary>
-              <div class="case-meta">
-                <strong>Khởi quẻ:</strong> 28/12/2026 · 16:26 &nbsp;|&nbsp; <strong>Tứ Trụ:</strong> Bính Ngọ · Canh Tý · <strong>Bính Tý</strong> (Cương) · Bính Thân (Hoạt: Kỷ Hợi)<br>
-                <strong>Nguyệt Tướng:</strong> Sửu &nbsp;|&nbsp; <strong>Tuần Thủ:</strong> Giáp Tuất &nbsp;|&nbsp; <strong>Không Vong:</strong> Thân, Dậu<br>
-                <strong>Cách cục:</strong> Trùng Thẩm, Gian Truyền, Lệ Đức, Đăng Tam Thiên &nbsp;|&nbsp; <strong>Kinh Dịch:</strong> Thiên Sơn Độn (Hào 6) · Xăm 042<br>
-                <strong>Tứ Khóa:</strong> K1 Bính→Mùi (Tước) · K2 Mùi→Dậu (Quý · <em>Không</em>) · K3 Tý→Dần (Hổ) · K4 Dần→Thìn (Long)<br>
-                <strong>Tam Truyền:</strong> Sơ <strong>Canh Thìn</strong> (Thanh Long · Tử) / <em>Dần</em> → Trung <strong>Nhâm Ngọ</strong> (Lục Hợp · Huynh) / <em>Thìn</em> → Mạt <strong>Thân</strong> (Đằng Xà · Tài · <em>Không</em>) / <em>Ngọ</em>
-              </div>
+              ${renderMiniDlrChart(2)}
               <div class="case-sub">Quá trình luận 6 bước &amp; trích dẫn gốc</div>
               <ul class="case-steps">
                 <li><strong>B1 (Thần chính &amp; khí):</strong> Cương nhật → Can thượng <strong>Mùi (Chu Tước)</strong> trên Tỵ + Sơ truyền <strong>Thìn (Thanh Long · Tử Tôn)</strong> trên <strong>Dần (Mộc)</strong>. Ngày Bính (Hạ) → Thổ <strong>Tướng khí</strong> (12 Trường Sinh tại Thìn = <strong>Quan Đới</strong>: <span class="zh zh-only">多枯槁</span> — bề mặt khô/nhám/mờ). ${refBtn(25,'#25')} ${refBtn(39,'#39')} ${refBtn(82,'#82')}</li>
@@ -2221,6 +2827,14 @@
           await navigator.clipboard.writeText(txt);
           showToast('Đã sao chép ghi nháp 6 bước');
         } catch { showToast('Không thể sao chép tự động'); }
+      });
+      area.querySelectorAll('img[data-mini-raw]').forEach(img => {
+        img.addEventListener('error', () => {
+          const msg = document.createElement('div');
+          msg.className = 'mini-raw-miss';
+          msg.textContent = 'Ảnh chụp lá số gốc chỉ hiển thị trên bản web (khi mở file HTML ngoại tuyến, hãy xem bảng quẻ Đại Lục Nhâm dựng sẵn phía trên).';
+          img.replaceWith(msg);
+        }, { once: true });
       });
     }
 
