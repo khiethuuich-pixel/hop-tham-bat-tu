@@ -4243,5 +4243,52 @@ lucide-react/dist/esm/lucide-react.js:
    *)
 */
 </script>
+<style id="que64-css">
+.q64{margin-top:14px;padding:12px;border:1px solid #c9a96a;border-radius:10px;background:#fbf5e6}
+.q64 h4{margin:0 0 6px;font:700 14px/1.3 serif;color:#8b3a2b}
+.q64 p{margin:0 0 8px;font-size:12px;color:#555}
+.q64-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:300px;overflow:auto;padding:4px}
+.q64-c{aspect-ratio:420/696;perspective:600px;cursor:pointer;border:0;background:none;padding:0}
+.q64-c img{width:100%;height:100%;border-radius:4px;display:block;box-shadow:0 1px 3px #0005;transition:transform .15s}
+.q64-c:hover:not(.on) img{transform:translateY(-3px)}
+.q64-c.on{outline:2px solid #c0392b;outline-offset:1px;cursor:default}
+.q64-c.on:not(.rv) img{filter:brightness(.75)}
+.q64-res{display:none;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.q64-res figure{margin:0;width:26%;max-width:130px;text-align:center;font-size:11px;color:#555}
+.q64-res img{width:100%;border-radius:6px;box-shadow:0 2px 6px #0006}
+.q64-res figure.last img{outline:3px solid #c0392b}
+.q64-res figure.last{font-weight:700;color:#c0392b}
+.q64-btn{margin-top:6px;padding:6px 12px;border:1px solid #8b3a2b;border-radius:6px;background:#fff;color:#8b3a2b;cursor:pointer;font-size:13px}
+.q64-st{font-size:12px;color:#1a5fa0;margin:4px 0;min-height:16px}
+</style>
+<script id="que64-js">
+(function(){
+var N=64,B='cards64/';
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function findSel(){var s=document.querySelectorAll('select');for(var i=0;i<s.length;i++){var o=s[i].options;if(o.length>=64&&/1\/64|Ngẫu nhiên|隨機/.test(o[0].text)&&/Quẻ\s*64|64/.test(o[o.length-1].text))return s[i]}return null}
+function setQue(sel,n){var opt=null;for(var i=0;i<sel.options.length;i++){var t=sel.options[i].text,v=sel.options[i].value;if(new RegExp('^\\s*Quẻ\\s*'+n+'\\b').test(t)||v===String(n)&&i>0){opt=sel.options[i];break}}
+ if(!opt)return;var d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set;d.call(sel,opt.value);sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
+function build(sel){
+ var host=sel;while(host&&host!==document.body&&!(/Quẻ Dịch|易卦/.test(host.textContent)&&/04/.test(host.textContent.slice(0,40))))host=host.parentElement;
+ if(!host||host===document.body)host=sel.parentElement;
+ var w=document.createElement('div');w.className='q64';w.id='q64-widget';
+ w.innerHTML='<h4>🂠 Rút bài 64 quẻ · 抽牌 (3 lá, lá cuối là quẻ)</h4><p>64 lá úp mặt xanh dương. Chọn lần lượt 3 lá: Thiên → Địa → Nhân. Lá thứ 3 chính là quẻ Kinh Dịch.</p><div class="q64-st"></div><div class="q64-grid"></div><div class="q64-res"></div><button type="button" class="q64-btn">↺ Xáo bài rút lại</button>';
+ host.appendChild(w);
+ var grid=w.querySelector('.q64-grid'),st=w.querySelector('.q64-st'),res=w.querySelector('.q64-res'),names=['Thiên · 天','Địa · 地','Nhân · 人 (quẻ)'];
+ var perm,picked;
+ function reset(){perm=shuffle(Array.from({length:N},function(_,i){return i+1}));picked=[];grid.innerHTML='';res.style.display='none';res.innerHTML='';st.textContent='Chọn lá '+names[0];
+  perm.forEach(function(q,idx){var b=document.createElement('button');b.type='button';b.className='q64-c';b.setAttribute('aria-label','Lá bài '+(idx+1));b.innerHTML='<img loading="lazy" alt="" src="'+B+'back.webp">';
+   b.onclick=function(){if(picked.length>=3||b.classList.contains('on'))return;picked.push(q);b.classList.add('on');
+    if(picked.length<3){st.textContent='Đã chọn '+picked.length+'/3 — chọn lá '+names[picked.length]}
+    else{st.textContent='✓ Lá cuối là quẻ số '+q;res.style.display='flex';
+     picked.forEach(function(p,k){var f=document.createElement('figure');if(k==2)f.className='last';f.innerHTML='<img alt="Quẻ '+p+'" src="'+B+('0'+p).slice(-2)+'.webp"><figcaption>'+names[k]+'</figcaption>';res.appendChild(f)});
+     setQue(sel,q)}};
+   grid.appendChild(b)})}
+ w.querySelector('.q64-btn').onclick=reset;reset();
+}
+function tick(){if(document.getElementById('q64-widget'))return;var s=findSel();if(s)build(s)}
+new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});tick();
+})();
+</script>
 </body>
 </html>
