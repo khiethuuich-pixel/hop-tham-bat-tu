@@ -4289,7 +4289,14 @@ function build(sel){
 var nowDone=false;
 function setIn(el,v){var d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;d.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
 function birthNow(){if(nowDone)return;var D=document.getElementById('dateStr-day'),M=document.getElementById('dateStr-month'),Y=document.getElementById('dateStr-year'),H=document.getElementById('hourStr');if(!(D&&M&&Y&&H))return;nowDone=true;var n=new Date(),p=function(x){return String(x).padStart(2,'0')};var vals=[[Y,String(n.getFullYear())],[M,p(n.getMonth()+1)],[D,p(n.getDate())],[H,p(n.getHours())+':'+p(n.getMinutes())]];var go=function(){vals.forEach(function(x){var e=document.getElementById(x[0].id);if(e&&e.value!==x[1])setIn(e,x[1])})};go();setTimeout(go,60);setTimeout(go,300);setTimeout(go,900)}
-function tick(){birthNow();if(document.getElementById('q64-widget'))return;var s=findSel();if(s)build(s)}
+(function(){var rc=Node.prototype.removeChild,ib=Node.prototype.insertBefore;Node.prototype.removeChild=function(c){if(c&&c.parentNode!==this){return c.parentNode?rc.call(c.parentNode,c):c}return rc.call(this,c)};Node.prototype.insertBefore=function(n,r){if(r&&r.parentNode!==this){return ib.call(this,n,null)}return ib.call(this,n,r)}})();
+function moveBirthTools(){var host=document.getElementById('q3-birthtools'),a=document.getElementById('btn-birth-branch-random'),b=document.getElementById('btn-birth-branch-from-num'),now=document.getElementById('btn-cast-now');if(!(a&&b&&now))return;
+ if(!host){var sec=now;while(sec&&sec!==document.body&&!/^\s*0?3\b/.test(sec.textContent.trim().slice(0,6)))sec=sec.parentElement;if(!sec||sec===document.body)sec=now.parentElement.parentElement;
+  host=document.createElement('div');host.id='q3-birthtools';host.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:10px';var row=document.createElement('div');row.id='q3-birthtools-row';row.style.cssText='display:flex;flex-wrap:wrap;gap:8px;width:100%';var slot=document.createElement('div');slot.id='q3-birthtools-slot';slot.style.cssText='width:100%';host.appendChild(row);host.appendChild(slot);sec.appendChild(host)}
+ var row=document.getElementById('q3-birthtools-row'),slot=document.getElementById('q3-birthtools-slot');
+ if(a.parentNode!==row)row.appendChild(a);if(b.parentNode!==row)row.appendChild(b);
+ var bs=document.querySelectorAll('button');for(var i=0;i<bs.length;i++){if(/Suy giờ/.test(bs[i].textContent)){var box=bs[i].closest('[role="region"]')||bs[i].parentElement;if(box&&box.parentNode!==slot&&!slot.contains(box))slot.appendChild(box)}}}
+function tick(){moveBirthTools();birthNow();if(document.getElementById('q64-widget'))return;var s=findSel();if(s)build(s)}
 new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});tick();
 })();
 </script>
