@@ -4286,7 +4286,10 @@ function build(sel){
    grid.appendChild(b)})}
  w.querySelector('.q64-btn').onclick=reset;reset();
 }
-function tick(){if(document.getElementById('q64-widget'))return;var s=findSel();if(s)build(s)}
+var nowDone=false;
+function setIn(el,v){var d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;d.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))}
+function birthNow(){if(nowDone)return;var D=document.getElementById('dateStr-day'),M=document.getElementById('dateStr-month'),Y=document.getElementById('dateStr-year'),H=document.getElementById('hourStr');if(!(D&&M&&Y&&H))return;nowDone=true;var n=new Date(),p=function(x){return String(x).padStart(2,'0')};var vals=[[Y,String(n.getFullYear())],[M,p(n.getMonth()+1)],[D,p(n.getDate())],[H,p(n.getHours())+':'+p(n.getMinutes())]];var go=function(){vals.forEach(function(x){var e=document.getElementById(x[0].id);if(e&&e.value!==x[1])setIn(e,x[1])})};go();setTimeout(go,60);setTimeout(go,300);setTimeout(go,900)}
+function tick(){birthNow();if(document.getElementById('q64-widget'))return;var s=findSel();if(s)build(s)}
 new MutationObserver(tick).observe(document.documentElement,{childList:true,subtree:true});tick();
 })();
 </script>
