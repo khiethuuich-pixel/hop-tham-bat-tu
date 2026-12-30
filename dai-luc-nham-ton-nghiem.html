@@ -465,6 +465,93 @@
       background: var(--paper-alt); border-top: 1px solid var(--border); flex: 0 0 auto;
     }
 
+    /* Tab 5: Bảng Tra Tướng · Thần · Quý Nhân & Ma trận Khóa Thể */
+    .bt-summary {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 10px 14px; background: var(--paper-alt);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .bt-kv {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px; font-size: 12px;
+      background: var(--paper); border: 1px solid var(--border-strong);
+    }
+    .bt-two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; align-items: start; }
+    .bt-tbl th, .bt-tbl td { padding: 6px 8px; font-size: 12.2px; }
+    .bt-tbl tr.bt-hi td, .bt-tbl td.bt-hi, .bt-tbl th.bt-hi {
+      background: color-mix(in srgb, var(--gold-soft) 78%, var(--paper)) !important;
+      color: var(--ink);
+    }
+    .bt-tbl td.bt-hit, .bt-tbl th.bt-hit {
+      background: var(--gold-soft) !important;
+      outline: 2px solid var(--accent); outline-offset: -2px;
+      font-weight: 700;
+    }
+    .bt-click { cursor: pointer; }
+    .bt-click:hover { background: var(--gold-soft) !important; }
+    .cc-board {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px; padding: 10px;
+      background: var(--paper-alt);
+    }
+    .cc-cell {
+      border: 1px solid var(--border); border-radius: 8px;
+      background: var(--paper); padding: 7px 6px; min-height: 76px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-align: center; cursor: pointer; transition: border-color .12s, background .12s;
+    }
+    .cc-cell:hover { border-color: var(--accent); }
+    .cc-cell.is-hi { background: var(--gold-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .cc-center {
+      grid-column: 2 / span 2; grid-row: 2 / span 2;
+      border: 1px dashed var(--border-strong); border-radius: 10px;
+      background: color-mix(in srgb, var(--paper) 65%, transparent);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 10px; text-align: center; gap: 4px;
+    }
+    .cc-zhi { font-weight: 800; font-size: 13.5px; color: var(--ink); }
+    .cc-gan { font-size: 11.4px; color: var(--vi-color); font-weight: 700; }
+    .cc-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 2px; }
+    .cc-badge {
+      font-size: 9.8px; font-weight: 700; padding: 1px 4px; border-radius: 4px;
+      line-height: 1.25; white-space: nowrap;
+    }
+    .cc-b-ky { background: #e3f0ea; color: #165240; }
+    .cc-b-duong { background: #f8e9d2; color: #7a440b; }
+    .cc-b-am { background: #ece6f6; color: #4c2d82; }
+    .cc-b-loc { background: #f7dfd9; color: #8f2a1e; }
+    .cc-b-ma { background: #dfeaf4; color: #1b4d78; }
+    [data-theme="dark"] .cc-b-ky { background: #1e3b31; color: #8be0bf; }
+    [data-theme="dark"] .cc-b-duong { background: #473318; color: #f6c982; }
+    [data-theme="dark"] .cc-b-am { background: #302447; color: #cfb5ff; }
+    [data-theme="dark"] .cc-b-loc { background: #47211b; color: #ffaaa0; }
+    [data-theme="dark"] .cc-b-ma { background: #1b3146; color: #94ccf8; }
+    .dm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 12px 12px; }
+    .dm-card {
+      border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px;
+      background: var(--paper-alt); text-align: center; font-size: 11.8px;
+    }
+    .dm-card.is-hi { background: var(--gold-soft); border-color: var(--accent); font-weight: 700; }
+    table.kt-mx th { text-align: center !important; font-size: 11.2px; padding: 6px 5px; min-width: 72px; white-space: normal; line-height: 1.25; }
+    table.kt-mx th.sticky-col, table.kt-mx td.sticky-col {
+      position: sticky; left: 0; z-index: 2;
+      background: var(--paper); text-align: left !important; min-width: 122px; font-weight: 700;
+      border-right: 1px solid var(--border-strong);
+    }
+    table.kt-mx thead th.sticky-col { z-index: 3; background: var(--paper-alt); }
+    table.kt-mx td.kt-num { text-align: center; padding: 5px; font-variant-numeric: tabular-nums; }
+    table.kt-mx td.kt-has { cursor: pointer; font-weight: 700; }
+    table.kt-mx td.kt-has:hover { background: var(--gold-soft) !important; outline: 2px solid var(--accent); outline-offset: -2px; }
+    .kt-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; padding: 0 6px; border-radius: 6px; font-size: 11.8px;
+      background: color-mix(in srgb, var(--accent) 14%, var(--paper)); color: var(--accent);
+    }
+    .kt-pill.lv2 { background: color-mix(in srgb, var(--accent) 26%, var(--paper)); }
+    .kt-pill.lv3 { background: var(--accent); color: #fff; }
+    @media (max-width: 960px) { .bt-two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .dm-grid { grid-template-columns: repeat(2, 1fr); } .cc-cell { min-height: 64px; padding: 5px 3px; } }
+
     .footer { text-align: center; font-size: 12px; color: var(--ink-muted); padding: 6px 8px 12px; }
     .toast {
       position: fixed; bottom: 18px; right: 18px; z-index: 100;
@@ -520,6 +607,7 @@
       <button type="button" class="tab-btn" data-tab="cases">2. 54 Khóa Lệ (theo Khóa Thể)</button>
       <button type="button" class="tab-btn" data-tab="doanle">3. 15 Đoạn Lệ (一、斷例)</button>
       <button type="button" class="tab-btn" data-tab="thucquyet">4. Thức Quyết &amp; Thuyết Minh (11)</button>
+      <button type="button" class="tab-btn" data-tab="bangtra">5. Bảng Tra Tướng · Thần · Quý Nhân</button>
     </nav>
   </header>
 
@@ -901,6 +989,8 @@
       cach: "",
       dayGan: "",
       nt: "",
+      btGan: "",
+      btZhi: "",
       modalList: [],
       modalIdx: -1,
     };
@@ -971,6 +1061,26 @@
         `;
       } else if (state.tab === "doanle") {
         html = `<div class="stats">Đang xem 15 mục Đoạn Lệ (Quy tắc luận đoán phân loại từ Dương Trạch đến Điền Tằm &amp; Lục Súc). Gõ từ khóa để lọc nhanh.</div>`;
+      } else if (state.tab === "bangtra") {
+        html = `
+          <div class="select-row" style="justify-content:space-between">
+            <div class="pill-row">
+              <span class="pill-lbl">Can ngày:</span>
+              <button type="button" class="chip ${state.btGan === "" ? "is-active" : ""}" data-btg="">Tất cả</button>
+              ${DLR_GAN_VI.map((g, i) => `<button type="button" class="chip ${state.btGan === String(i) ? "is-active" : ""}" data-btg="${i}">${g}<span class="zh zh-only" style="margin-left:3px;font-size:11px">${DLR_GAN_ZH[i]}</span></button>`).join("")}
+            </div>
+            <button type="button" class="btn btn-ghost" id="btnOpenSrc17" style="padding:4px 10px;font-size:12px">Mở nguyên văn #17 →</button>
+          </div>
+          <div class="select-row">
+            <span class="pill-lbl">Chi ngày (tra Dịch Mã / Nguyệt tướng):</span>
+            <select id="selBtZhi" class="ctrl-select">
+              <option value="">Chọn Chi ngày (12)</option>
+              ${DLR_ZHI_VI.map((z, i) => `<option value="${i}" ${state.btZhi === String(i) ? "selected" : ""}>${z} (${DLR_ZHI_ZH[i]})</option>`).join("")}
+            </select>
+            ${(state.btGan !== "" || state.btZhi !== "") ? `<button type="button" id="btnResetBt" class="link-btn">Đặt lại</button>` : ""}
+            <span class="stats" style="margin-left:auto">Nguồn: Thức Quyết #17 (kèm tra nhanh Lộc Nguyên &amp; Dịch Mã chuẩn Lục Nhâm) + 54 Khóa Lệ</span>
+          </div>
+        `;
       } else {
         html = `<div class="stats">Gồm 2 mục Lục Nhâm Thức Quyết (kèm bảng 12 Tướng / 12 Thần / Quý Nhân / Can Chi đồng xứ) và 9 mục Thuyết minh khóa thể.</div>`;
       }
@@ -986,6 +1096,11 @@
       fb.querySelector("#selNt")?.addEventListener("change", e => { state.nt = e.target.value; render(); });
       fb.querySelector("#btnResetCases")?.addEventListener("click", () => { state.khoaThe = ""; state.topic = ""; state.cach = ""; state.dayGan = ""; state.nt = ""; render(); });
       fb.querySelectorAll("[data-kt]").forEach(b => b.addEventListener("click", () => { state.khoaThe = b.dataset.kt; render(); }));
+
+      fb.querySelectorAll("[data-btg]").forEach(b => b.addEventListener("click", () => { state.btGan = b.dataset.btg; render(); }));
+      fb.querySelector("#selBtZhi")?.addEventListener("change", e => { state.btZhi = e.target.value; render(); });
+      fb.querySelector("#btnResetBt")?.addEventListener("click", () => { state.btGan = ""; state.btZhi = ""; render(); });
+      fb.querySelector("#btnOpenSrc17")?.addEventListener("click", () => openModal(17));
     }
 
     const emptyBox = () => `<div class="empty-box"><strong>Không tìm thấy mục nào phù hợp</strong><p>Thử gõ từ khóa khác (không dấu / có dấu / chữ Hán) hoặc bỏ bớt bộ lọc.</p></div>`;
@@ -1176,6 +1291,320 @@
       `;
     }
 
+    // ===== Tab 5: Bảng Tra Tướng · Thần · Quý Nhân (#17) & Ma trận Khóa Thể × Việc Chiêm =====
+    const BT_TUONG = [
+      { zhi: 0, tietVi: "Đại Hàn · Lập Xuân", tietZh: "大寒・立春", tenVi: "Thần Hậu", tenZh: "神後", note: "" },
+      { zhi: 1, tietVi: "Đông Chí · Tiểu Hàn", tietZh: "冬至・小寒", tenVi: "Đại Cát", tenZh: "大吉", note: "" },
+      { zhi: 2, tietVi: "Tiểu Tuyết · Đại Tuyết", tietZh: "小雪・大雪", tenVi: "Công Tào", tenZh: "功曹", note: "" },
+      { zhi: 3, tietVi: "Sương Giáng · Lập Đông", tietZh: "霜降・立冬", tenVi: "Thái Xung", tenZh: "太沖", note: "" },
+      { zhi: 4, tietVi: "Thu Phân · Hàn Lộ", tietZh: "秋分・寒露", tenVi: "Thiên Cương", tenZh: "天罡", note: "" },
+      { zhi: 5, tietVi: "Xử Thử · Bạch Lộ", tietZh: "處暑・白露", tenVi: "Thái Ất", tenZh: "太乙", note: "" },
+      { zhi: 6, tietVi: "Đại Thử · Lập Thu", tietZh: "大暑・立秋", tenVi: "Thắng Quang", tenZh: "勝光", note: "" },
+      { zhi: 7, tietVi: "Hạ Chí · Tiểu Thử", tietZh: "夏至・小暑", tenVi: "Tiểu Cát", tenZh: "小吉", note: "" },
+      { zhi: 8, tietVi: "Tiểu Mãn · Mang Chủng", tietZh: "小滿・芒種", tenVi: "Truyền Tống", tenZh: "傳送", note: "" },
+      { zhi: 9, tietVi: "Cốc Vũ · Lập Hạ", tietZh: "穀雨・立夏", tenVi: "Tòng Khôi", tenZh: "從魁", note: "" },
+      { zhi: 10, tietVi: "Xuân Phân · Thanh Minh", tietZh: "春分・清明", tenVi: "Hà Khôi", tenZh: "河魁", note: "" },
+      { zhi: 11, tietVi: "Vũ Thủy · Kinh Trập", tietZh: "雨水・京直", tenVi: "Đăng Minh", tenZh: "登明", note: "nguyên bản: Kinh Trực / 京直" },
+    ];
+    const BT_THAN = [
+      { idx: 1, tenVi: "Quý Nhân", tenZh: "貴人", nh: "Thổ", el: "t" },
+      { idx: 2, tenVi: "Đằng Xà", tenZh: "螣蛇", nh: "Hỏa", el: "h" },
+      { idx: 3, tenVi: "Chu Tước", tenZh: "朱雀", nh: "Hỏa", el: "h" },
+      { idx: 4, tenVi: "Lục Hợp", tenZh: "六合", nh: "Mộc", el: "m" },
+      { idx: 5, tenVi: "Câu Trần", tenZh: "勾陳", nh: "Thổ", el: "t" },
+      { idx: 6, tenVi: "Thanh Long", tenZh: "青龍", nh: "Mộc", el: "m" },
+      { idx: 7, tenVi: "Thiên Không", tenZh: "天空", nh: "Thổ", el: "t" },
+      { idx: 8, tenVi: "Bạch Hổ", tenZh: "白虎", nh: "Kim", el: "k" },
+      { idx: 9, tenVi: "Thái Thường", tenZh: "太常", nh: "Thổ", el: "t" },
+      { idx: 10, tenVi: "Huyền Vũ", tenZh: "玄武", nh: "Thủy", el: "w" },
+      { idx: 11, tenVi: "Thái Âm", tenZh: "太陰", nh: "Kim", el: "k" },
+      { idx: 12, tenVi: "Thiên Hậu", tenZh: "天后", nh: "Thủy", el: "w" },
+    ];
+    const BT_KY = [2, 4, 5, 7, 5, 7, 8, 10, 11, 1];
+    const BT_LOC = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+    const BT_DUONG = [1, 0, 11, 11, 1, 0, 1, 6, 5, 5];
+    const BT_AM = [7, 8, 9, 9, 7, 8, 7, 2, 3, 3];
+    const BT_DICH_MA = [
+      { chis: [8, 0, 4], ma: 2, labelVi: "Thân · Tý · Thìn", labelZh: "申子辰" },
+      { chis: [11, 3, 7], ma: 5, labelVi: "Hợi · Mão · Mùi", labelZh: "亥卯未" },
+      { chis: [2, 6, 10], ma: 8, labelVi: "Dần · Ngọ · Tuất", labelZh: "寅午戌" },
+      { chis: [5, 9, 1], ma: 11, labelVi: "Tỵ · Dậu · Sửu", labelZh: "巳酉丑" },
+    ];
+    const BT_CHI_KY_GAN = {};
+    BT_KY.forEach((z, g) => { (BT_CHI_KY_GAN[z] = BT_CHI_KY_GAN[z] || []).push(g); });
+    const BT_MA_BY_CHI = {};
+    BT_DICH_MA.forEach(row => row.chis.forEach(z => { BT_MA_BY_CHI[z] = row.ma; }));
+
+    function getKtTopicMatrix() {
+      const ktNames = KHOA_THE_LIST.map(([k]) => k);
+      const tpNames = TOPIC_LIST.map(([t]) => t);
+      const grid = {};
+      ktNames.forEach(k => { grid[k] = {}; tpNames.forEach(t => { grid[k][t] = []; }); });
+      ALL_CASES.forEach(c => {
+        if (grid[c.khoaThe] && grid[c.khoaThe][c.topic]) grid[c.khoaThe][c.topic].push(c);
+      });
+      return { ktNames, tpNames, grid };
+    }
+
+    function renderBangTraView() {
+      const gi = state.btGan !== "" ? Number(state.btGan) : -1;
+      const zi = state.btZhi !== "" ? Number(state.btZhi) : -1;
+      const maZhi = zi >= 0 ? BT_MA_BY_CHI[zi] : -1;
+      const q = state.q;
+
+      const tuongRows = BT_TUONG.filter(r => !q || matchesQuery(
+        normalizeVi([r.tietVi, DLR_ZHI_VI[r.zhi], r.tenVi, r.note].join(" ")),
+        [r.tietZh, DLR_ZHI_ZH[r.zhi], r.tenZh].join(" ").toLowerCase(), q
+      ));
+      const thanRows = BT_THAN.filter(r => !q || matchesQuery(
+        normalizeVi([r.tenVi, r.nh].join(" ")),
+        [r.tenZh].join(" ").toLowerCase(), q
+      ));
+
+      const summaryParts = [];
+      if (gi >= 0) {
+        const ky = BT_KY[gi], loc = BT_LOC[gi], dg = BT_DUONG[gi], am = BT_AM[gi];
+        summaryParts.push(`<span class="bt-kv"><strong>Can ${DLR_GAN_VI[gi]}</strong> <span class="zh zh-only">${DLR_GAN_ZH[gi]}</span></span>`);
+        summaryParts.push(`<span class="bt-kv"><span class="cc-badge cc-b-ky">Ký cung</span> <strong>${DLR_ZHI_VI[ky]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[ky]}</span></span>`);
+        summaryParts.push(`<span class="bt-kv"><span class="cc-badge cc-b-loc">Lộc</span> <strong>${DLR_ZHI_VI[loc]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[loc]}</span></span>`);
+        summaryParts.push(`<span class="bt-kv"><span class="cc-badge cc-b-duong">Dương Quý</span> <strong>${DLR_ZHI_VI[dg]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[dg]}</span></span>`);
+        summaryParts.push(`<span class="bt-kv"><span class="cc-badge cc-b-am">Âm Quý</span> <strong>${DLR_ZHI_VI[am]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[am]}</span></span>`);
+      }
+      if (zi >= 0) {
+        const nt = BT_TUONG.find(x => x.zhi === zi);
+        summaryParts.push(`<span class="bt-kv"><strong>Chi ${DLR_ZHI_VI[zi]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[zi]}</span></span>`);
+        summaryParts.push(`<span class="bt-kv">Tướng đồng chi: <strong>${nt.tenVi}</strong> <span class="zh zh-only">${nt.tenZh}</span></span>`);
+        summaryParts.push(`<span class="bt-kv"><span class="cc-badge cc-b-ma">Dịch Mã</span> <strong>${DLR_ZHI_VI[maZhi]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[maZhi]}</span></span>`);
+      }
+      const summaryHtml = summaryParts.length
+        ? `<div class="bt-summary">${summaryParts.join("")}</div>`
+        : `<div class="bt-summary"><span class="stats">Chọn <strong>Can ngày</strong> hoặc <strong>Chi ngày</strong> ở trên (hoặc nhấn trực tiếp vào cột Can / ô Địa Bàn 4×4 bên dưới) để tô sáng tức thì Ký Cung, Lộc Nguyên, Dương/Âm Quý Nhân và Dịch Mã.</span></div>`;
+
+      // Table 1: 12 Nguyệt tướng
+      const tuongHtml = `
+        <div class="panel panel-flush">
+          <div class="panel-head">
+            <div>
+              <h2>Bảng Thập nhị tướng (12 Nguyệt tướng — #17)</h2>
+              <p>Đối chiếu tiết khí, địa chi và tên thần tướng theo đúng nguyên bản <em>Tồn Nghiệm</em> (#17).</p>
+            </div>
+            <span class="stats">${tuongRows.length} / 12</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-tbl bt-tbl">
+              <thead>
+                <tr>
+                  <th style="min-width:170px">Tiết khí (từ trung khí)</th>
+                  <th style="text-align:center;min-width:74px">Nguyệt tướng</th>
+                  <th style="min-width:130px">Tên Thần tướng</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tuongRows.map(r => `
+                  <tr class="bt-click ${zi === r.zhi ? "bt-hi" : ""}" data-pick-zhi="${r.zhi}">
+                    <td>
+                      <div>${highlightText(r.tietVi, q)}${r.note ? ` <em style="font-size:11.2px;color:var(--ink-muted)">(${escapeHtml(r.note)})</em>` : ""}</div>
+                      <div class="zh zh-only" style="font-size:11.6px;color:var(--zh-color)">${highlightText(r.tietZh, q)}</div>
+                    </td>
+                    <td style="text-align:center"><strong>${DLR_ZHI_VI[r.zhi]}</strong> <span class="zh zh-only" style="font-size:12px">${DLR_ZHI_ZH[r.zhi]}</span></td>
+                    <td><strong>${highlightText(r.tenVi, q)}</strong> <span class="zh zh-only" style="margin-left:4px;font-size:12px;color:var(--zh-color)">${highlightText(r.tenZh, q)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Table 2: 12 Thiên tướng + Ngũ hành
+      const thanHtml = `
+        <div class="panel panel-flush">
+          <div class="panel-head">
+            <div>
+              <h2>Ngũ hành Thập nhị thần (12 Thiên tướng — #17)</h2>
+              <p>Thứ tự an từ Quý Nhân (#1) đến Thiên Hậu (#12). Nhấn <strong>Mở #17</strong> để xem nguyên văn.</p>
+            </div>
+            <span class="stats">${thanRows.length} / 12</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-tbl bt-tbl">
+              <thead>
+                <tr>
+                  <th style="width:42px;text-align:center">#</th>
+                  <th>Thiên tướng</th>
+                  <th class="zh-only">Chữ Hán</th>
+                  <th style="text-align:center">Ngũ hành</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${thanRows.map(r => `
+                  <tr>
+                    <td style="text-align:center;color:var(--ink-muted)">${r.idx}</td>
+                    <td><strong>${highlightText(r.tenVi, q)}</strong></td>
+                    <td class="zh zh-only">${highlightText(r.tenZh, q)}</td>
+                    <td style="text-align:center"><span class="badge b-neutral el-${r.el}" style="font-weight:700">${highlightText(r.nh, q)}</span></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Table 3: Âm Dương Quý Nhân + Ký cung + Lộc nguyên
+      const quyRows = [
+        { lbl: "Dương Quý (#17)", arr: BT_DUONG, bCls: "cc-b-duong" },
+        { lbl: "Âm Quý (#17)", arr: BT_AM, bCls: "cc-b-am" },
+        { lbl: "Ký cung (#17)", arr: BT_KY, bCls: "cc-b-ky" },
+        { lbl: "Lộc nguyên (chuẩn)", arr: BT_LOC, bCls: "cc-b-loc" },
+      ];
+      const quyHtml = `
+        <div class="panel panel-flush">
+          <div class="panel-head">
+            <div>
+              <h2>Âm Dương Quý Nhân, Ký Cung &amp; Lộc Nguyên (10 Thiên Can)</h2>
+              <p>Dương/Âm Quý &amp; Ký cung trích nguyên văn #17; Lộc nguyên bổ sung theo lệ chuẩn Lục Nhâm. Nhấn từng cột Can để đánh dấu trên đồ thức 4×4.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-tbl bt-tbl">
+              <thead>
+                <tr>
+                  <th style="min-width:128px">Nhật can</th>
+                  ${DLR_GAN_VI.map((g, i) => `
+                    <th class="bt-click ${gi === i ? "bt-hit" : ""}" style="text-align:center" data-pick-gan="${i}">
+                      ${g}<div class="zh zh-only" style="font-weight:400;font-size:11px;color:var(--zh-color)">${DLR_GAN_ZH[i]}</div>
+                    </th>
+                  `).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${quyRows.map(row => `
+                  <tr>
+                    <td><span class="cc-badge ${row.bCls}" style="font-size:11.2px;padding:2px 6px">${escapeHtml(row.lbl)}</span></td>
+                    ${row.arr.map((z, i) => `
+                      <td class="bt-click ${gi === i ? "bt-hi" : ""}" style="text-align:center" data-pick-gan="${i}">
+                        <strong>${DLR_ZHI_VI[z]}</strong><div class="zh zh-only" style="font-size:11px;color:var(--zh-color)">${DLR_ZHI_ZH[z]}</div>
+                      </td>
+                    `).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-head" style="border-top:1px solid var(--border);border-bottom:none;padding-bottom:6px">
+            <div>
+              <h2 style="font-size:13.2px">Dịch Mã theo Tam Hợp Chi Ngày (tra nhanh chuẩn)</h2>
+              <p style="font-size:11.6px">Quy tắc khởi Quý Nhân (#16): Quý Nhân trên Thiên bàn lâm <strong>Hợi·Tý·Sửu·Dần·Mão·Thìn</strong> (Địa bàn) → thuận hành; lâm <strong>Tỵ·Ngọ·Mùi·Thân·Dậu·Tuất</strong> (Địa bàn) → nghịch hành.</p>
+            </div>
+          </div>
+          <div class="dm-grid">
+            ${BT_DICH_MA.map(row => `
+              <div class="dm-card bt-click ${zi >= 0 && row.chis.includes(zi) ? "is-hi" : ""}" data-pick-zhi="${row.chis[0]}">
+                <div style="font-size:11.2px;color:var(--ink-muted)">${escapeHtml(row.labelVi)} <span class="zh zh-only">(${escapeHtml(row.labelZh)})</span></div>
+                <div style="margin-top:2px">Mã → <strong class="el-${DLR_ZHI_EL[row.ma]}">${DLR_ZHI_VI[row.ma]}</strong> <span class="zh zh-only">${DLR_ZHI_ZH[row.ma]}</span></div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      // Table 4: Đồ thức Can Chi đồng xứ (干支同處圖) 4x4
+      const boardCells = DLR_GRID_DI.map((z, pos) => {
+        const kyGans = BT_CHI_KY_GAN[z] || [];
+        const badges = [];
+        let hi = false;
+        if (gi >= 0) {
+          if (BT_KY[gi] === z) { badges.push(`<span class="cc-badge cc-b-ky">Ký cung</span>`); hi = true; }
+          if (BT_DUONG[gi] === z) { badges.push(`<span class="cc-badge cc-b-duong">D.Quý</span>`); hi = true; }
+          if (BT_AM[gi] === z) { badges.push(`<span class="cc-badge cc-b-am">Â.Quý</span>`); hi = true; }
+          if (BT_LOC[gi] === z) { badges.push(`<span class="cc-badge cc-b-loc">Lộc</span>`); hi = true; }
+        }
+        if (zi >= 0 && maZhi === z) { badges.push(`<span class="cc-badge cc-b-ma">Dịch Mã</span>`); hi = true; }
+        if (zi === z) hi = true;
+        const centerHtml = pos === 5 ? `
+          <div class="cc-center">
+            <div style="font-weight:800;font-size:13.2px;color:var(--accent)">Đồ thức Can Chi đồng xứ</div>
+            <div class="zh zh-only" style="font-size:13px;color:var(--zh-color)">干支同處圖式</div>
+            <div style="font-size:11px;color:var(--ink-muted)">${gi >= 0 ? `Đang xem Can <strong>${DLR_GAN_VI[gi]}</strong>` : "Nhấn ô bất kỳ để xem Dịch Mã / Ký cung"}</div>
+            ${zi >= 0 ? `<div style="font-size:11px;color:var(--ink-muted)">Chi <strong>${DLR_ZHI_VI[zi]}</strong> · Mã ở <strong>${DLR_ZHI_VI[maZhi]}</strong></div>` : ""}
+          </div>
+        ` : "";
+        return centerHtml + `
+          <div class="cc-cell ${hi ? "is-hi" : ""}" data-pick-zhi="${z}" title="Nhấn để chọn Chi ${DLR_ZHI_VI[z]}">
+            <div class="cc-zhi el-${DLR_ZHI_EL[z]}">${DLR_ZHI_VI[z]} <span class="zh zh-only" style="font-size:12px">${DLR_ZHI_ZH[z]}</span></div>
+            <div class="cc-gan">${kyGans.length ? kyGans.map(g => `${DLR_GAN_VI[g]}<span class="zh zh-only" style="font-weight:400;margin-left:2px">${DLR_GAN_ZH[g]}</span>`).join(" · ") : `<span style="color:var(--ink-muted);font-weight:400">—</span>`}</div>
+            <div class="cc-badges">${badges.join("")}</div>
+          </div>
+        `;
+      }).join("");
+      const boardHtml = `
+        <div class="panel panel-flush">
+          <div class="panel-head">
+            <div>
+              <h2>Đồ thức Can Chi đồng xứ (Lệ ký cung Thập can — #17)</h2>
+              <p>Dùng lập hai khóa của Nhật can (vd: Giáp ký Dần → lấy thượng thần trên cung Dần gia lên Giáp).</p>
+            </div>
+          </div>
+          <div class="cc-board">${boardCells}</div>
+        </div>
+      `;
+
+      // Panel D: Ma trận Khóa Thể (10) × Việc Chiêm (13) từ 54 Khóa lệ
+      const { ktNames, tpNames, grid } = getKtTopicMatrix();
+      const colTotals = tpNames.map(t => ktNames.reduce((s, k) => s + grid[k][t].length, 0));
+      const ktMatrixHtml = `
+        <div class="panel panel-flush">
+          <div class="panel-head">
+            <div>
+              <h2>Ma trận Phân bố 54 Khóa Lệ: 10 Khóa Thể × 13 Việc Chiêm</h2>
+              <p>Nhấn vào ô có số (hoặc tên Khóa thể / Việc chiêm) để nhảy thẳng sang <strong>Tab 2: 54 Khóa Lệ</strong> và lọc đúng nhóm quẻ đó.</p>
+            </div>
+            <span class="stats">Tổng: ${ALL_CASES.length} khóa lệ</span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-tbl kt-mx">
+              <thead>
+                <tr>
+                  <th class="sticky-col">Khóa thể \\ Việc</th>
+                  ${tpNames.map(t => `<th class="bt-click" data-jump-topic="${escapeHtml(t)}" title="Xem tất cả khóa lệ về ${escapeHtml(t)}">${escapeHtml(t)}</th>`).join("")}
+                  <th style="min-width:54px">Tổng</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ktNames.map(k => {
+                  const rowSum = tpNames.reduce((s, t) => s + grid[k][t].length, 0);
+                  const rowHit = q && matchesQuery(normalizeVi(k), "", q);
+                  return `
+                    <tr>
+                      <td class="sticky-col bt-click ${rowHit ? "bt-hi" : ""}" data-jump-kt="${escapeHtml(k)}" title="Xem tất cả khóa lệ ${escapeHtml(k)}">${escapeHtml(k)}</td>
+                      ${tpNames.map(t => {
+                        const list = grid[k][t];
+                        const n = list.length;
+                        if (!n) return `<td class="kt-num" style="color:var(--ink-muted);opacity:0.35">·</td>`;
+                        const tip = `${k} × ${t}: ${n} quẻ (Lệ ${list.map(x => x.caseNum).join(", ")})`;
+                        const pillCls = n >= 3 ? "kt-pill lv3" : (n === 2 ? "kt-pill lv2" : "kt-pill");
+                        return `<td class="kt-num kt-has" data-jump-kt="${escapeHtml(k)}" data-jump-topic="${escapeHtml(t)}" title="${escapeHtml(tip)}"><span class="${pillCls}">${n}</span></td>`;
+                      }).join("")}
+                      <td class="kt-num" style="font-weight:800;color:var(--ink)">${rowSum}</td>
+                    </tr>
+                  `;
+                }).join("")}
+                <tr style="background:var(--paper-alt)">
+                  <td class="sticky-col" style="background:var(--paper-alt)">Tổng theo việc</td>
+                  ${colTotals.map((s, idx) => `<td class="kt-num bt-click" style="font-weight:800" data-jump-topic="${escapeHtml(tpNames[idx])}">${s}</td>`).join("")}
+                  <td class="kt-num" style="font-weight:800;color:var(--accent)">${ALL_CASES.length}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("resultStats").textContent = `Bảng tra #17 (12 Tướng · 12 Thần · 10 Can Quý/Lộc) & Ma trận 54 Khóa Lệ`;
+      return summaryHtml + `<div class="bt-two-col">${tuongHtml}${thanHtml}</div>` + `<div class="bt-two-col">${quyHtml}${boardHtml}</div>` + ktMatrixHtml;
+    }
+
     // Modal
     function getPoolIds() {
       if (state.tab === "cases") return getFilteredCases().map(e => e.id);
@@ -1278,6 +1707,14 @@
       if (state.tab === "cases") {
         headers = ["#", "Khóa thể", "Việc chiêm", "Năm", "Tháng", "Ngày", "Giờ", "Tướng", "Cách cục", "Tam Truyền", "Nội dung chiêm", "Đoán & Giải (Việt)", "Nguyên văn (Hán)"];
         rows = getFilteredCases().map(c => [c.id, c.khoaThe, c.topic, c.yearCanChi, c.month, c.dayCanChi, c.hour, c.nguyetTuong, (c.cachCuc || []).join("; "), c.tamTruyen, c.event, c.viText, c.zhText]);
+      } else if (state.tab === "bangtra") {
+        headers = ["Nhóm", "Mục", "Chữ Hán", "Giá trị 1", "Giá trị 2", "Giá trị 3", "Ghi chú"];
+        rows = [
+          ...BT_TUONG.map(r => ["12 Nguyệt tướng (#17)", r.tietVi, r.tietZh, DLR_ZHI_VI[r.zhi], r.tenVi, r.tenZh, r.note]),
+          ...BT_THAN.map(r => ["12 Thiên tướng (#17)", r.tenVi, r.tenZh, r.nh, String(r.idx), "", ""]),
+          ...DLR_GAN_VI.map((g, i) => ["Quý Nhân · Ký · Lộc (10 Can)", g, DLR_GAN_ZH[i], "Dương Quý: " + DLR_ZHI_VI[BT_DUONG[i]], "Âm Quý: " + DLR_ZHI_VI[BT_AM[i]], "Ký cung: " + DLR_ZHI_VI[BT_KY[i]], "Lộc (chuẩn): " + DLR_ZHI_VI[BT_LOC[i]]]),
+          ...BT_DICH_MA.map(r => ["Dịch Mã (chuẩn)", r.labelVi, r.labelZh, DLR_ZHI_VI[r.ma], DLR_ZHI_ZH[r.ma], "", "Tam hợp"]),
+        ];
       } else {
         const list = state.tab === "doanle" ? getFilteredDoanLe() : state.tab === "thucquyet" ? getFilteredTq() : getFilteredAll();
         headers = ["#", "Mục", "Loại", "Tiêu đề (Việt)", "Tiêu đề (Hán)", "Nội dung (Việt)", "Nguyên văn (Hán)"];
@@ -1286,9 +1723,27 @@
       downloadFile(`dai-luc-nham-ton-nghiem-${state.tab}.csv`, "\uFEFF" + [headers, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv;charset=utf-8");
     }
     function exportMd() {
-      const list = state.tab === "cases" ? getFilteredCases() : state.tab === "doanle" ? getFilteredDoanLe() : state.tab === "thucquyet" ? getFilteredTq() : getFilteredAll();
       let md = `# Đại Lục Nhâm Tồn Nghiệm (六壬存驗) — Bảng Tra Cứu (${state.tab})\n\n`;
-      md += list.map(e => `## [#${String(e.id).padStart(2, "0")} · ${e.secShort}] ${e.viTitle}\n\n${e.kind === "case" ? `**Tam Truyền:** ${e.tamTruyen}\n\n` : ""}${e.viText}\n\n> ${e.zhText}\n\n---\n`).join("\n");
+      if (state.tab === "bangtra") {
+        const { ktNames, tpNames, grid } = getKtTopicMatrix();
+        md += `## 12 Nguyệt tướng (#17)\n| Tiết khí | Hán | Chi | Thần tướng | Hán | Ghi chú |\n|---|---|---|---|---|---|\n`;
+        md += BT_TUONG.map(r => `| ${r.tietVi} | ${r.tietZh} | ${DLR_ZHI_VI[r.zhi]} | ${r.tenVi} | ${r.tenZh} | ${r.note} |`).join("\n") + "\n\n";
+        md += `## Ngũ hành 12 Thiên tướng (#17)\n| # | Thiên tướng | Hán | Ngũ hành |\n|---|---|---|---|\n`;
+        md += BT_THAN.map(r => `| ${r.idx} | ${r.tenVi} | ${r.tenZh} | ${r.nh} |`).join("\n") + "\n\n";
+        md += `## Âm Dương Quý Nhân, Ký cung (#17) & Lộc nguyên (chuẩn)\n| Can | ${DLR_GAN_VI.join(" | ")} |\n|---|${DLR_GAN_VI.map(() => "---").join("|")}|\n`;
+        md += `| Dương Quý | ${BT_DUONG.map(z => DLR_ZHI_VI[z]).join(" | ")} |\n`;
+        md += `| Âm Quý | ${BT_AM.map(z => DLR_ZHI_VI[z]).join(" | ")} |\n`;
+        md += `| Ký cung | ${BT_KY.map(z => DLR_ZHI_VI[z]).join(" | ")} |\n`;
+        md += `| Lộc nguyên | ${BT_LOC.map(z => DLR_ZHI_VI[z]).join(" | ")} |\n\n`;
+        md += `## Ma trận 54 Khóa Lệ (Khóa Thể × Việc Chiêm)\n| Khóa thể \\ Việc | ${tpNames.join(" | ")} | Tổng |\n|---|${tpNames.map(() => "---").join("|")}|---|\n`;
+        md += ktNames.map(k => {
+          const vals = tpNames.map(t => grid[k][t].length);
+          return `| ${k} | ${vals.join(" | ")} | ${vals.reduce((a, b) => a + b, 0)} |`;
+        }).join("\n") + "\n";
+      } else {
+        const list = state.tab === "cases" ? getFilteredCases() : state.tab === "doanle" ? getFilteredDoanLe() : state.tab === "thucquyet" ? getFilteredTq() : getFilteredAll();
+        md += list.map(e => `## [#${String(e.id).padStart(2, "0")} · ${e.secShort}] ${e.viTitle}\n\n${e.kind === "case" ? `**Tam Truyền:** ${e.tamTruyen}\n\n` : ""}${e.viText}\n\n> ${e.zhText}\n\n---\n`).join("\n");
+      }
       downloadFile(`dai-luc-nham-ton-nghiem-${state.tab}.md`, md, "text/markdown;charset=utf-8");
     }
 
@@ -1301,8 +1756,27 @@
       if (state.tab === "all") vc.innerHTML = renderAllView();
       else if (state.tab === "cases") vc.innerHTML = renderCasesView();
       else if (state.tab === "doanle") vc.innerHTML = renderDoanLeView();
+      else if (state.tab === "bangtra") vc.innerHTML = renderBangTraView();
       else vc.innerHTML = renderTqView();
       vc.querySelectorAll("[data-entry-id]").forEach(el => el.addEventListener("click", () => openModal(el.dataset.entryId)));
+      vc.querySelectorAll("[data-pick-gan]").forEach(el => el.addEventListener("click", () => {
+        const v = el.dataset.pickGan;
+        state.btGan = (state.btGan === v) ? "" : v;
+        render();
+      }));
+      vc.querySelectorAll("[data-pick-zhi]").forEach(el => el.addEventListener("click", () => {
+        const v = el.dataset.pickZhi;
+        state.btZhi = (state.btZhi === v) ? "" : v;
+        render();
+      }));
+      vc.querySelectorAll("[data-jump-kt],[data-jump-topic]").forEach(el => el.addEventListener("click", () => {
+        state.tab = "cases";
+        state.khoaThe = el.dataset.jumpKt || "";
+        state.topic = el.dataset.jumpTopic || "";
+        state.cach = ""; state.dayGan = ""; state.nt = "";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }));
     }
 
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
@@ -1326,8 +1800,8 @@
       const open = document.getElementById("detailModal").classList.contains("open");
       if (e.key === "Escape" && open) closeModal();
       else if (e.key === "/" && !open && document.activeElement !== searchEl && document.activeElement?.tagName !== "SELECT") { e.preventDefault(); searchEl.focus(); }
-      else if (open && e.key === "ArrowLeft" && state.modalIdx > 0) { state.modalIdx--; renderModal(entryById.get(state.modalList[state.modalIdx])); }
-      else if (open && e.key === "ArrowRight" && state.modalIdx < state.modalList.length - 1) { state.modalIdx++; renderModal(entryById.get(state.modalList[state.modalIdx])); }
+      else if (open && e.key === "ArrowLeft" && !document.getElementById("btnPrevEntry").disabled && state.modalIdx > 0) { state.modalIdx--; renderModal(entryById.get(state.modalList[state.modalIdx])); }
+      else if (open && e.key === "ArrowRight" && !document.getElementById("btnNextEntry").disabled && state.modalIdx < state.modalList.length - 1) { state.modalIdx++; renderModal(entryById.get(state.modalList[state.modalIdx])); }
     });
 
     render();
