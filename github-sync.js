@@ -1070,8 +1070,8 @@
       '      <button type="button" class="btn gh-sync-btn-sm" id="gh-sync-toggle-tok">' + (runtimeState.showToken ? 'Ẩn' : 'Hiện') + '</button>',
       '    </div>',
       '    <p class="gh-sync-hint">' + (isRepo
-        ? 'Tạo Fine-grained token cấp quyền <code>Contents: Read and write</code> cho đúng repo đó (hoặc Classic token quyền <code>repo</code>).'
-        : 'Tạo Fine-grained/Classic token cấp quyền <code>Gists: Read and write</code> (hoặc scope <code>gist</code>).') + ' Token không bao giờ bị đưa lên GitHub.</p>',
+        ? '<a class="gh-sync-link" style="font-weight:600" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=hop-tham-bat-tu" target="_blank" rel="noopener noreferrer">Tạo token nhanh (tick sẵn repo) ↗</a> · hoặc tạo <a class="gh-sync-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained token</a> cấp quyền <code>Contents: Read and write</code> cho đúng repo đó.'
+        : '<a class="gh-sync-link" style="font-weight:600" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=hop-tham-bat-tu" target="_blank" rel="noopener noreferrer">Tạo token nhanh (tick sẵn gist) ↗</a> · hoặc tạo <a class="gh-sync-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained token</a> cấp quyền <code>Gists: Read and write</code>.') + ' Token chỉ lưu trên trình duyệt này, không đưa lên GitHub.</p>',
       '  </div>',
       isRepo ? [
         '  <div class="gh-sync-field is-full">',
